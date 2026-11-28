@@ -1,0 +1,23 @@
+{
+  "name": "new-economy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Controlled research targets for agent collaboration experiments",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "dev": "node src/server.ts",
+    "generate": "node scripts/generate.mjs",
+    "simulate": "node scripts/simulate.mjs",
+    "agents": "node scripts/run-agents.mjs",
+    "print-run": "node scripts/print-run.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0"
+  }
+}

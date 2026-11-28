@@ -1,0 +1,3081 @@
+{
+  "version": 1,
+  "config": {
+    "seed": "first-world",
+    "maxWords": 300,
+    "maxDepth": 6,
+    "leafProbability": 0.4,
+    "depthBias": 0.65,
+    "balance": 0.25,
+    "relativeNoise": 0.25
+  },
+  "rootId": "root",
+  "totalWords": 300,
+  "nodes": [
+    {
+      "id": "root",
+      "anchor": null,
+      "depth": 0,
+      "sentence": "The quiet fisherman waited patiently by the river until the morning mist finally lifted.",
+      "childIds": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n7",
+        "n8",
+        "n9",
+        "n10",
+        "n11",
+        "n12",
+        "n13",
+        "n14"
+      ],
+      "subtreeWords": 300,
+      "estimatedSubtreeWords": 252
+    },
+    {
+      "id": "n1",
+      "anchor": "The",
+      "depth": 1,
+      "sentence": "The.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n2",
+      "anchor": "quiet",
+      "depth": 1,
+      "sentence": "quiet hallways echoed softly while the students waited outside for everyone.",
+      "childIds": [
+        "n124",
+        "n125",
+        "n126",
+        "n127",
+        "n128",
+        "n129",
+        "n130",
+        "n131",
+        "n132",
+        "n133"
+      ],
+      "subtreeWords": 40,
+      "estimatedSubtreeWords": 42
+    },
+    {
+      "id": "n3",
+      "anchor": "fisherman",
+      "depth": 1,
+      "sentence": "fisherman, the old woman sold fresh trout at dawn.",
+      "childIds": [
+        "n95",
+        "n96",
+        "n97",
+        "n98",
+        "n99",
+        "n100",
+        "n101",
+        "n102"
+      ],
+      "subtreeWords": 31,
+      "estimatedSubtreeWords": 35
+    },
+    {
+      "id": "n4",
+      "anchor": "waited",
+      "depth": 1,
+      "sentence": "waited patiently for answers.",
+      "childIds": [
+        "n58",
+        "n59",
+        "n60"
+      ],
+      "subtreeWords": 59,
+      "estimatedSubtreeWords": 37
+    },
+    {
+      "id": "n5",
+      "anchor": "patiently",
+      "depth": 1,
+      "sentence": "patiently.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n6",
+      "anchor": "by",
+      "depth": 1,
+      "sentence": "by all means.",
+      "childIds": [
+        "n84",
+        "n85"
+      ],
+      "subtreeWords": 25,
+      "estimatedSubtreeWords": 29
+    },
+    {
+      "id": "n7",
+      "anchor": "the",
+      "depth": 1,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n8",
+      "anchor": "river",
+      "depth": 1,
+      "sentence": "river.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n9",
+      "anchor": "until",
+      "depth": 1,
+      "sentence": "until the final bell rang, nobody dared leave their seats.",
+      "childIds": [
+        "n61",
+        "n62",
+        "n63",
+        "n64",
+        "n65",
+        "n66",
+        "n67",
+        "n68",
+        "n69"
+      ],
+      "subtreeWords": 49,
+      "estimatedSubtreeWords": 35
+    },
+    {
+      "id": "n10",
+      "anchor": "the",
+      "depth": 1,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n11",
+      "anchor": "morning",
+      "depth": 1,
+      "sentence": "morning.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n12",
+      "anchor": "mist",
+      "depth": 1,
+      "sentence": "mist curled over the quiet harbor.",
+      "childIds": [
+        "n39",
+        "n40",
+        "n41",
+        "n42",
+        "n43"
+      ],
+      "subtreeWords": 43,
+      "estimatedSubtreeWords": 71
+    },
+    {
+      "id": "n13",
+      "anchor": "finally",
+      "depth": 1,
+      "sentence": "finally.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n14",
+      "anchor": "lifted",
+      "depth": 1,
+      "sentence": "lifted spirits filled the crowded room.",
+      "childIds": [
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19"
+      ],
+      "subtreeWords": 46,
+      "estimatedSubtreeWords": 51
+    },
+    {
+      "id": "n15",
+      "anchor": "spirits",
+      "depth": 2,
+      "sentence": "spirits rose high when the team won.",
+      "childIds": [
+        "n78",
+        "n79",
+        "n80",
+        "n81",
+        "n82",
+        "n83"
+      ],
+      "subtreeWords": 7,
+      "estimatedSubtreeWords": 8
+    },
+    {
+      "id": "n16",
+      "anchor": "filled",
+      "depth": 2,
+      "sentence": "filled.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n17",
+      "anchor": "the",
+      "depth": 2,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n18",
+      "anchor": "crowded",
+      "depth": 2,
+      "sentence": "crowded.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n19",
+      "anchor": "room",
+      "depth": 2,
+      "sentence": "room service.",
+      "childIds": [
+        "n20"
+      ],
+      "subtreeWords": 35,
+      "estimatedSubtreeWords": 13
+    },
+    {
+      "id": "n20",
+      "anchor": "service",
+      "depth": 3,
+      "sentence": "service improved greatly after manager intervention.",
+      "childIds": [
+        "n21",
+        "n22",
+        "n23",
+        "n24",
+        "n25"
+      ],
+      "subtreeWords": 34,
+      "estimatedSubtreeWords": 33
+    },
+    {
+      "id": "n21",
+      "anchor": "improved",
+      "depth": 4,
+      "sentence": "improved.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n22",
+      "anchor": "greatly",
+      "depth": 4,
+      "sentence": "greatly.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n23",
+      "anchor": "after",
+      "depth": 4,
+      "sentence": "after the storm passed, we walked slowly along the shore.",
+      "childIds": [
+        "n26",
+        "n27",
+        "n28",
+        "n29",
+        "n30",
+        "n31",
+        "n32",
+        "n33",
+        "n34"
+      ],
+      "subtreeWords": 29,
+      "estimatedSubtreeWords": 34
+    },
+    {
+      "id": "n24",
+      "anchor": "manager",
+      "depth": 4,
+      "sentence": "manager.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n25",
+      "anchor": "intervention",
+      "depth": 4,
+      "sentence": "intervention.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n26",
+      "anchor": "the",
+      "depth": 5,
+      "sentence": "the dog barked.",
+      "childIds": [
+        "n282",
+        "n283"
+      ],
+      "subtreeWords": 3,
+      "estimatedSubtreeWords": 3
+    },
+    {
+      "id": "n27",
+      "anchor": "storm",
+      "depth": 5,
+      "sentence": "storm.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n28",
+      "anchor": "passed",
+      "depth": 5,
+      "sentence": "passed down through generations, the recipe still tastes like home.",
+      "childIds": [
+        "n86",
+        "n87",
+        "n88",
+        "n89",
+        "n90",
+        "n91",
+        "n92",
+        "n93",
+        "n94"
+      ],
+      "subtreeWords": 10,
+      "estimatedSubtreeWords": 13
+    },
+    {
+      "id": "n29",
+      "anchor": "we",
+      "depth": 5,
+      "sentence": "we.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n30",
+      "anchor": "walked",
+      "depth": 5,
+      "sentence": "walked slowly home after midnight.",
+      "childIds": [
+        "n35",
+        "n36",
+        "n37",
+        "n38"
+      ],
+      "subtreeWords": 5,
+      "estimatedSubtreeWords": 4
+    },
+    {
+      "id": "n31",
+      "anchor": "slowly",
+      "depth": 5,
+      "sentence": "slowly.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n32",
+      "anchor": "along",
+      "depth": 5,
+      "sentence": "along the river, cedars sway.",
+      "childIds": [
+        "n141",
+        "n142",
+        "n143",
+        "n144"
+      ],
+      "subtreeWords": 5,
+      "estimatedSubtreeWords": 5
+    },
+    {
+      "id": "n33",
+      "anchor": "the",
+      "depth": 5,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n34",
+      "anchor": "shore",
+      "depth": 5,
+      "sentence": "shore.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n35",
+      "anchor": "slowly",
+      "depth": 6,
+      "sentence": "slowly.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n36",
+      "anchor": "home",
+      "depth": 6,
+      "sentence": "home.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n37",
+      "anchor": "after",
+      "depth": 6,
+      "sentence": "after.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n38",
+      "anchor": "midnight",
+      "depth": 6,
+      "sentence": "midnight.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n39",
+      "anchor": "curled",
+      "depth": 2,
+      "sentence": "curled.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n40",
+      "anchor": "over",
+      "depth": 2,
+      "sentence": "over the years, rivers carved canyons.",
+      "childIds": [
+        "n284",
+        "n285",
+        "n286",
+        "n287",
+        "n288"
+      ],
+      "subtreeWords": 11,
+      "estimatedSubtreeWords": 8
+    },
+    {
+      "id": "n41",
+      "anchor": "the",
+      "depth": 2,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n42",
+      "anchor": "quiet",
+      "depth": 2,
+      "sentence": "quiet.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n43",
+      "anchor": "harbor",
+      "depth": 2,
+      "sentence": "harbor fishermen gather early each morning to repair their nets.",
+      "childIds": [
+        "n44",
+        "n45",
+        "n46",
+        "n47",
+        "n48",
+        "n49",
+        "n50",
+        "n51",
+        "n52"
+      ],
+      "subtreeWords": 28,
+      "estimatedSubtreeWords": 23
+    },
+    {
+      "id": "n44",
+      "anchor": "fishermen",
+      "depth": 3,
+      "sentence": "fishermen.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n45",
+      "anchor": "gather",
+      "depth": 3,
+      "sentence": "gather your courage and tell her the truth today.",
+      "childIds": [
+        "n70",
+        "n71",
+        "n72",
+        "n73",
+        "n74",
+        "n75",
+        "n76",
+        "n77"
+      ],
+      "subtreeWords": 14,
+      "estimatedSubtreeWords": 10
+    },
+    {
+      "id": "n46",
+      "anchor": "early",
+      "depth": 3,
+      "sentence": "early.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n47",
+      "anchor": "each",
+      "depth": 3,
+      "sentence": "each.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n48",
+      "anchor": "morning",
+      "depth": 3,
+      "sentence": "morning light fills every corner gently.",
+      "childIds": [
+        "n53",
+        "n54",
+        "n55",
+        "n56",
+        "n57"
+      ],
+      "subtreeWords": 6,
+      "estimatedSubtreeWords": 7
+    },
+    {
+      "id": "n49",
+      "anchor": "to",
+      "depth": 3,
+      "sentence": "to.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n50",
+      "anchor": "repair",
+      "depth": 3,
+      "sentence": "repair.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n51",
+      "anchor": "their",
+      "depth": 3,
+      "sentence": "their.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n52",
+      "anchor": "nets",
+      "depth": 3,
+      "sentence": "nets.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n53",
+      "anchor": "light",
+      "depth": 4,
+      "sentence": "light.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n54",
+      "anchor": "fills",
+      "depth": 4,
+      "sentence": "fills.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n55",
+      "anchor": "every",
+      "depth": 4,
+      "sentence": "every.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n56",
+      "anchor": "corner",
+      "depth": 4,
+      "sentence": "corner.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n57",
+      "anchor": "gently",
+      "depth": 4,
+      "sentence": "gently.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n58",
+      "anchor": "patiently",
+      "depth": 2,
+      "sentence": "patiently, she untangled the knotted kite string beside the old fence.",
+      "childIds": [
+        "n103",
+        "n104",
+        "n105",
+        "n106",
+        "n107",
+        "n108",
+        "n109",
+        "n110",
+        "n111",
+        "n112"
+      ],
+      "subtreeWords": 56,
+      "estimatedSubtreeWords": 43
+    },
+    {
+      "id": "n59",
+      "anchor": "for",
+      "depth": 2,
+      "sentence": "for.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n60",
+      "anchor": "answers",
+      "depth": 2,
+      "sentence": "answers.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n61",
+      "anchor": "the",
+      "depth": 2,
+      "sentence": "the end.",
+      "childIds": [
+        "n201"
+      ],
+      "subtreeWords": 24,
+      "estimatedSubtreeWords": 26
+    },
+    {
+      "id": "n62",
+      "anchor": "final",
+      "depth": 2,
+      "sentence": "final.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n63",
+      "anchor": "bell",
+      "depth": 2,
+      "sentence": "bell.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n64",
+      "anchor": "rang",
+      "depth": 2,
+      "sentence": "rang.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n65",
+      "anchor": "nobody",
+      "depth": 2,
+      "sentence": "nobody.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n66",
+      "anchor": "dared",
+      "depth": 2,
+      "sentence": "dared to walk alone across the old bridge.",
+      "childIds": [
+        "n175",
+        "n176",
+        "n177",
+        "n178",
+        "n179",
+        "n180",
+        "n181"
+      ],
+      "subtreeWords": 17,
+      "estimatedSubtreeWords": 19
+    },
+    {
+      "id": "n67",
+      "anchor": "leave",
+      "depth": 2,
+      "sentence": "leave.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n68",
+      "anchor": "their",
+      "depth": 2,
+      "sentence": "their.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n69",
+      "anchor": "seats",
+      "depth": 2,
+      "sentence": "seats.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n70",
+      "anchor": "your",
+      "depth": 4,
+      "sentence": "your.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n71",
+      "anchor": "courage",
+      "depth": 4,
+      "sentence": "courage.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n72",
+      "anchor": "and",
+      "depth": 4,
+      "sentence": "and.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n73",
+      "anchor": "tell",
+      "depth": 4,
+      "sentence": "tell me what you actually think.",
+      "childIds": [
+        "n255",
+        "n256",
+        "n257",
+        "n258",
+        "n259"
+      ],
+      "subtreeWords": 6,
+      "estimatedSubtreeWords": 7
+    },
+    {
+      "id": "n74",
+      "anchor": "her",
+      "depth": 4,
+      "sentence": "her.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n75",
+      "anchor": "the",
+      "depth": 4,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n76",
+      "anchor": "truth",
+      "depth": 4,
+      "sentence": "truth.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n77",
+      "anchor": "today",
+      "depth": 4,
+      "sentence": "today.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n78",
+      "anchor": "rose",
+      "depth": 3,
+      "sentence": "rose.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n79",
+      "anchor": "high",
+      "depth": 3,
+      "sentence": "high.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n80",
+      "anchor": "when",
+      "depth": 3,
+      "sentence": "when.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n81",
+      "anchor": "the",
+      "depth": 3,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n82",
+      "anchor": "team",
+      "depth": 3,
+      "sentence": "team.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n83",
+      "anchor": "won",
+      "depth": 3,
+      "sentence": "won.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n84",
+      "anchor": "all",
+      "depth": 2,
+      "sentence": "all.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n85",
+      "anchor": "means",
+      "depth": 2,
+      "sentence": "means nothing to me without your support.",
+      "childIds": [
+        "n169",
+        "n170",
+        "n171",
+        "n172",
+        "n173",
+        "n174"
+      ],
+      "subtreeWords": 23,
+      "estimatedSubtreeWords": 27
+    },
+    {
+      "id": "n86",
+      "anchor": "down",
+      "depth": 6,
+      "sentence": "down.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n87",
+      "anchor": "through",
+      "depth": 6,
+      "sentence": "through.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n88",
+      "anchor": "generations",
+      "depth": 6,
+      "sentence": "generations.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n89",
+      "anchor": "the",
+      "depth": 6,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n90",
+      "anchor": "recipe",
+      "depth": 6,
+      "sentence": "recipe.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n91",
+      "anchor": "still",
+      "depth": 6,
+      "sentence": "still.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n92",
+      "anchor": "tastes",
+      "depth": 6,
+      "sentence": "tastes.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n93",
+      "anchor": "like",
+      "depth": 6,
+      "sentence": "like.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n94",
+      "anchor": "home",
+      "depth": 6,
+      "sentence": "home.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n95",
+      "anchor": "the",
+      "depth": 2,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n96",
+      "anchor": "old",
+      "depth": 2,
+      "sentence": "old.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n97",
+      "anchor": "woman",
+      "depth": 2,
+      "sentence": "woman.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n98",
+      "anchor": "sold",
+      "depth": 2,
+      "sentence": "sold.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n99",
+      "anchor": "fresh",
+      "depth": 2,
+      "sentence": "fresh.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n100",
+      "anchor": "trout",
+      "depth": 2,
+      "sentence": "trout.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n101",
+      "anchor": "at",
+      "depth": 2,
+      "sentence": "at.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n102",
+      "anchor": "dawn",
+      "depth": 2,
+      "sentence": "dawn breaks over calm water.",
+      "childIds": [
+        "n202",
+        "n203",
+        "n204",
+        "n205"
+      ],
+      "subtreeWords": 23,
+      "estimatedSubtreeWords": 28
+    },
+    {
+      "id": "n103",
+      "anchor": "she",
+      "depth": 3,
+      "sentence": "she.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n104",
+      "anchor": "untangled",
+      "depth": 3,
+      "sentence": "untangled.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n105",
+      "anchor": "the",
+      "depth": 3,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n106",
+      "anchor": "knotted",
+      "depth": 3,
+      "sentence": "knotted.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n107",
+      "anchor": "kite",
+      "depth": 3,
+      "sentence": "kite.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n108",
+      "anchor": "string",
+      "depth": 3,
+      "sentence": "string lights brightened the restaurant patio last night.",
+      "childIds": [
+        "n145",
+        "n146",
+        "n147",
+        "n148",
+        "n149",
+        "n150",
+        "n151"
+      ],
+      "subtreeWords": 25,
+      "estimatedSubtreeWords": 12
+    },
+    {
+      "id": "n109",
+      "anchor": "beside",
+      "depth": 3,
+      "sentence": "beside.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n110",
+      "anchor": "the",
+      "depth": 3,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n111",
+      "anchor": "old",
+      "depth": 3,
+      "sentence": "old.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n112",
+      "anchor": "fence",
+      "depth": 3,
+      "sentence": "fence the yard before storms hit.",
+      "childIds": [
+        "n113",
+        "n114",
+        "n115",
+        "n116",
+        "n117"
+      ],
+      "subtreeWords": 22,
+      "estimatedSubtreeWords": 14
+    },
+    {
+      "id": "n113",
+      "anchor": "the",
+      "depth": 4,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n114",
+      "anchor": "yard",
+      "depth": 4,
+      "sentence": "yard.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n115",
+      "anchor": "before",
+      "depth": 4,
+      "sentence": "before.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n116",
+      "anchor": "storms",
+      "depth": 4,
+      "sentence": "storms.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n117",
+      "anchor": "hit",
+      "depth": 4,
+      "sentence": "hit the brakes now.",
+      "childIds": [
+        "n118",
+        "n119",
+        "n120"
+      ],
+      "subtreeWords": 17,
+      "estimatedSubtreeWords": 14
+    },
+    {
+      "id": "n118",
+      "anchor": "the",
+      "depth": 5,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n119",
+      "anchor": "brakes",
+      "depth": 5,
+      "sentence": "brakes squealed loudly as the bus rounded the sharp corner downtown.",
+      "childIds": [
+        "n191",
+        "n192",
+        "n193",
+        "n194",
+        "n195",
+        "n196",
+        "n197",
+        "n198",
+        "n199",
+        "n200"
+      ],
+      "subtreeWords": 11,
+      "estimatedSubtreeWords": 15
+    },
+    {
+      "id": "n120",
+      "anchor": "now",
+      "depth": 5,
+      "sentence": "now let's begin working.",
+      "childIds": [
+        "n121",
+        "n122",
+        "n123"
+      ],
+      "subtreeWords": 4,
+      "estimatedSubtreeWords": 5
+    },
+    {
+      "id": "n121",
+      "anchor": "let's",
+      "depth": 6,
+      "sentence": "let's.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n122",
+      "anchor": "begin",
+      "depth": 6,
+      "sentence": "begin.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n123",
+      "anchor": "working",
+      "depth": 6,
+      "sentence": "working.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n124",
+      "anchor": "hallways",
+      "depth": 2,
+      "sentence": "hallways.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n125",
+      "anchor": "echoed",
+      "depth": 2,
+      "sentence": "echoed.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n126",
+      "anchor": "softly",
+      "depth": 2,
+      "sentence": "softly.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n127",
+      "anchor": "while",
+      "depth": 2,
+      "sentence": "while.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n128",
+      "anchor": "the",
+      "depth": 2,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n129",
+      "anchor": "students",
+      "depth": 2,
+      "sentence": "students.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n130",
+      "anchor": "waited",
+      "depth": 2,
+      "sentence": "waited.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 2
+    },
+    {
+      "id": "n131",
+      "anchor": "outside",
+      "depth": 2,
+      "sentence": "outside.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n132",
+      "anchor": "for",
+      "depth": 2,
+      "sentence": "for.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n133",
+      "anchor": "everyone",
+      "depth": 2,
+      "sentence": "everyone brought their own lunch to the picnic.",
+      "childIds": [
+        "n134",
+        "n135",
+        "n136",
+        "n137",
+        "n138",
+        "n139",
+        "n140"
+      ],
+      "subtreeWords": 30,
+      "estimatedSubtreeWords": 37
+    },
+    {
+      "id": "n134",
+      "anchor": "brought",
+      "depth": 3,
+      "sentence": "brought.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n135",
+      "anchor": "their",
+      "depth": 3,
+      "sentence": "their.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n136",
+      "anchor": "own",
+      "depth": 3,
+      "sentence": "own.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n137",
+      "anchor": "lunch",
+      "depth": 3,
+      "sentence": "lunch.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n138",
+      "anchor": "to",
+      "depth": 3,
+      "sentence": "to.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n139",
+      "anchor": "the",
+      "depth": 3,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n140",
+      "anchor": "picnic",
+      "depth": 3,
+      "sentence": "picnic plans were ruined by rain.",
+      "childIds": [
+        "n206",
+        "n207",
+        "n208",
+        "n209",
+        "n210"
+      ],
+      "subtreeWords": 23,
+      "estimatedSubtreeWords": 25
+    },
+    {
+      "id": "n141",
+      "anchor": "the",
+      "depth": 6,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n142",
+      "anchor": "river",
+      "depth": 6,
+      "sentence": "river.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n143",
+      "anchor": "cedars",
+      "depth": 6,
+      "sentence": "cedars.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n144",
+      "anchor": "sway",
+      "depth": 6,
+      "sentence": "sway.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n145",
+      "anchor": "lights",
+      "depth": 4,
+      "sentence": "lights.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n146",
+      "anchor": "brightened",
+      "depth": 4,
+      "sentence": "brightened.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n147",
+      "anchor": "the",
+      "depth": 4,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n148",
+      "anchor": "restaurant",
+      "depth": 4,
+      "sentence": "restaurant.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n149",
+      "anchor": "patio",
+      "depth": 4,
+      "sentence": "patio.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n150",
+      "anchor": "last",
+      "depth": 4,
+      "sentence": "last week we finally repainted every single kitchen wall ourselves together.",
+      "childIds": [
+        "n152",
+        "n153",
+        "n154",
+        "n155",
+        "n156",
+        "n157",
+        "n158",
+        "n159",
+        "n160",
+        "n161"
+      ],
+      "subtreeWords": 18,
+      "estimatedSubtreeWords": 23
+    },
+    {
+      "id": "n151",
+      "anchor": "night",
+      "depth": 4,
+      "sentence": "night.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n152",
+      "anchor": "week",
+      "depth": 5,
+      "sentence": "week.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n153",
+      "anchor": "we",
+      "depth": 5,
+      "sentence": "we.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n154",
+      "anchor": "finally",
+      "depth": 5,
+      "sentence": "finally.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n155",
+      "anchor": "repainted",
+      "depth": 5,
+      "sentence": "repainted.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n156",
+      "anchor": "every",
+      "depth": 5,
+      "sentence": "every.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n157",
+      "anchor": "single",
+      "depth": 5,
+      "sentence": "single.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n158",
+      "anchor": "kitchen",
+      "depth": 5,
+      "sentence": "kitchen.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n159",
+      "anchor": "wall",
+      "depth": 5,
+      "sentence": "wall.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 2
+    },
+    {
+      "id": "n160",
+      "anchor": "ourselves",
+      "depth": 5,
+      "sentence": "ourselves.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n161",
+      "anchor": "together",
+      "depth": 5,
+      "sentence": "together they built a sandcastle lasting until sunset.",
+      "childIds": [
+        "n162",
+        "n163",
+        "n164",
+        "n165",
+        "n166",
+        "n167",
+        "n168"
+      ],
+      "subtreeWords": 8,
+      "estimatedSubtreeWords": 5
+    },
+    {
+      "id": "n162",
+      "anchor": "they",
+      "depth": 6,
+      "sentence": "they.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n163",
+      "anchor": "built",
+      "depth": 6,
+      "sentence": "built.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n164",
+      "anchor": "a",
+      "depth": 6,
+      "sentence": "a.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n165",
+      "anchor": "sandcastle",
+      "depth": 6,
+      "sentence": "sandcastle.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n166",
+      "anchor": "lasting",
+      "depth": 6,
+      "sentence": "lasting.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n167",
+      "anchor": "until",
+      "depth": 6,
+      "sentence": "until.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n168",
+      "anchor": "sunset",
+      "depth": 6,
+      "sentence": "sunset.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n169",
+      "anchor": "nothing",
+      "depth": 3,
+      "sentence": "nothing.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n170",
+      "anchor": "to",
+      "depth": 3,
+      "sentence": "to.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n171",
+      "anchor": "me",
+      "depth": 3,
+      "sentence": "me.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n172",
+      "anchor": "without",
+      "depth": 3,
+      "sentence": "without.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n173",
+      "anchor": "your",
+      "depth": 3,
+      "sentence": "your careful planning made the whole trip feel effortless.",
+      "childIds": [
+        "n221",
+        "n222",
+        "n223",
+        "n224",
+        "n225",
+        "n226",
+        "n227",
+        "n228"
+      ],
+      "subtreeWords": 17,
+      "estimatedSubtreeWords": 21
+    },
+    {
+      "id": "n174",
+      "anchor": "support",
+      "depth": 3,
+      "sentence": "support.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n175",
+      "anchor": "to",
+      "depth": 3,
+      "sentence": "to.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n176",
+      "anchor": "walk",
+      "depth": 3,
+      "sentence": "walk.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n177",
+      "anchor": "alone",
+      "depth": 3,
+      "sentence": "alone.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n178",
+      "anchor": "across",
+      "depth": 3,
+      "sentence": "across.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n179",
+      "anchor": "the",
+      "depth": 3,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n180",
+      "anchor": "old",
+      "depth": 3,
+      "sentence": "old.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n181",
+      "anchor": "bridge",
+      "depth": 3,
+      "sentence": "bridge players often spend hours refining their strategy before tournaments.",
+      "childIds": [
+        "n182",
+        "n183",
+        "n184",
+        "n185",
+        "n186",
+        "n187",
+        "n188",
+        "n189",
+        "n190"
+      ],
+      "subtreeWords": 10,
+      "estimatedSubtreeWords": 14
+    },
+    {
+      "id": "n182",
+      "anchor": "players",
+      "depth": 4,
+      "sentence": "players.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n183",
+      "anchor": "often",
+      "depth": 4,
+      "sentence": "often.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n184",
+      "anchor": "spend",
+      "depth": 4,
+      "sentence": "spend.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n185",
+      "anchor": "hours",
+      "depth": 4,
+      "sentence": "hours.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n186",
+      "anchor": "refining",
+      "depth": 4,
+      "sentence": "refining.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n187",
+      "anchor": "their",
+      "depth": 4,
+      "sentence": "their.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n188",
+      "anchor": "strategy",
+      "depth": 4,
+      "sentence": "strategy.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n189",
+      "anchor": "before",
+      "depth": 4,
+      "sentence": "before.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n190",
+      "anchor": "tournaments",
+      "depth": 4,
+      "sentence": "tournaments.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n191",
+      "anchor": "squealed",
+      "depth": 6,
+      "sentence": "squealed.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 2
+    },
+    {
+      "id": "n192",
+      "anchor": "loudly",
+      "depth": 6,
+      "sentence": "loudly.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n193",
+      "anchor": "as",
+      "depth": 6,
+      "sentence": "as.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n194",
+      "anchor": "the",
+      "depth": 6,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n195",
+      "anchor": "bus",
+      "depth": 6,
+      "sentence": "bus.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n196",
+      "anchor": "rounded",
+      "depth": 6,
+      "sentence": "rounded.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n197",
+      "anchor": "the",
+      "depth": 6,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n198",
+      "anchor": "sharp",
+      "depth": 6,
+      "sentence": "sharp.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n199",
+      "anchor": "corner",
+      "depth": 6,
+      "sentence": "corner.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n200",
+      "anchor": "downtown",
+      "depth": 6,
+      "sentence": "downtown.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n201",
+      "anchor": "end",
+      "depth": 3,
+      "sentence": "end of the road brings us home.",
+      "childIds": [
+        "n260",
+        "n261",
+        "n262",
+        "n263",
+        "n264",
+        "n265"
+      ],
+      "subtreeWords": 23,
+      "estimatedSubtreeWords": 28
+    },
+    {
+      "id": "n202",
+      "anchor": "breaks",
+      "depth": 3,
+      "sentence": "breaks.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n203",
+      "anchor": "over",
+      "depth": 3,
+      "sentence": "over.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n204",
+      "anchor": "calm",
+      "depth": 3,
+      "sentence": "calm.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n205",
+      "anchor": "water",
+      "depth": 3,
+      "sentence": "water covers most of our planet.",
+      "childIds": [
+        "n237",
+        "n238",
+        "n239",
+        "n240",
+        "n241"
+      ],
+      "subtreeWords": 19,
+      "estimatedSubtreeWords": 20
+    },
+    {
+      "id": "n206",
+      "anchor": "plans",
+      "depth": 4,
+      "sentence": "plans.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n207",
+      "anchor": "were",
+      "depth": 4,
+      "sentence": "were you surprised when the results finally arrived?",
+      "childIds": [
+        "n294",
+        "n295",
+        "n296",
+        "n297",
+        "n298",
+        "n299",
+        "n300"
+      ],
+      "subtreeWords": 8,
+      "estimatedSubtreeWords": 8
+    },
+    {
+      "id": "n208",
+      "anchor": "ruined",
+      "depth": 4,
+      "sentence": "ruined.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n209",
+      "anchor": "by",
+      "depth": 4,
+      "sentence": "by.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n210",
+      "anchor": "rain",
+      "depth": 4,
+      "sentence": "rain soaked the garden, turning every path into muddy streams.",
+      "childIds": [
+        "n211",
+        "n212",
+        "n213",
+        "n214",
+        "n215",
+        "n216",
+        "n217",
+        "n218",
+        "n219"
+      ],
+      "subtreeWords": 11,
+      "estimatedSubtreeWords": 7
+    },
+    {
+      "id": "n211",
+      "anchor": "soaked",
+      "depth": 5,
+      "sentence": "soaked.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n212",
+      "anchor": "the",
+      "depth": 5,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n213",
+      "anchor": "garden",
+      "depth": 5,
+      "sentence": "garden.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n214",
+      "anchor": "turning",
+      "depth": 5,
+      "sentence": "turning.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n215",
+      "anchor": "every",
+      "depth": 5,
+      "sentence": "every.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n216",
+      "anchor": "path",
+      "depth": 5,
+      "sentence": "path.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n217",
+      "anchor": "into",
+      "depth": 5,
+      "sentence": "into.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n218",
+      "anchor": "muddy",
+      "depth": 5,
+      "sentence": "muddy.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n219",
+      "anchor": "streams",
+      "depth": 5,
+      "sentence": "streams flow.",
+      "childIds": [
+        "n220"
+      ],
+      "subtreeWords": 2,
+      "estimatedSubtreeWords": 2
+    },
+    {
+      "id": "n220",
+      "anchor": "flow",
+      "depth": 6,
+      "sentence": "flow.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n221",
+      "anchor": "careful",
+      "depth": 4,
+      "sentence": "careful.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 2
+    },
+    {
+      "id": "n222",
+      "anchor": "planning",
+      "depth": 4,
+      "sentence": "planning.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n223",
+      "anchor": "made",
+      "depth": 4,
+      "sentence": "made.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n224",
+      "anchor": "the",
+      "depth": 4,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n225",
+      "anchor": "whole",
+      "depth": 4,
+      "sentence": "whole.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n226",
+      "anchor": "trip",
+      "depth": 4,
+      "sentence": "trip.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n227",
+      "anchor": "feel",
+      "depth": 4,
+      "sentence": "feel.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n228",
+      "anchor": "effortless",
+      "depth": 4,
+      "sentence": "effortless grace followed her everywhere.",
+      "childIds": [
+        "n229",
+        "n230",
+        "n231",
+        "n232"
+      ],
+      "subtreeWords": 9,
+      "estimatedSubtreeWords": 9
+    },
+    {
+      "id": "n229",
+      "anchor": "grace",
+      "depth": 5,
+      "sentence": "grace.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n230",
+      "anchor": "followed",
+      "depth": 5,
+      "sentence": "followed.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n231",
+      "anchor": "her",
+      "depth": 5,
+      "sentence": "her.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n232",
+      "anchor": "everywhere",
+      "depth": 5,
+      "sentence": "everywhere we look, flowers bloom.",
+      "childIds": [
+        "n233",
+        "n234",
+        "n235",
+        "n236"
+      ],
+      "subtreeWords": 5,
+      "estimatedSubtreeWords": 5
+    },
+    {
+      "id": "n233",
+      "anchor": "we",
+      "depth": 6,
+      "sentence": "we.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n234",
+      "anchor": "look",
+      "depth": 6,
+      "sentence": "look.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n235",
+      "anchor": "flowers",
+      "depth": 6,
+      "sentence": "flowers.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n236",
+      "anchor": "bloom",
+      "depth": 6,
+      "sentence": "bloom.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n237",
+      "anchor": "covers",
+      "depth": 4,
+      "sentence": "covers.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n238",
+      "anchor": "most",
+      "depth": 4,
+      "sentence": "most.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n239",
+      "anchor": "of",
+      "depth": 4,
+      "sentence": "of.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n240",
+      "anchor": "our",
+      "depth": 4,
+      "sentence": "our.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n241",
+      "anchor": "planet",
+      "depth": 4,
+      "sentence": "planet scientists debated whether the object qualifies.",
+      "childIds": [
+        "n242",
+        "n243",
+        "n244",
+        "n245",
+        "n246",
+        "n247"
+      ],
+      "subtreeWords": 14,
+      "estimatedSubtreeWords": 16
+    },
+    {
+      "id": "n242",
+      "anchor": "scientists",
+      "depth": 5,
+      "sentence": "scientists.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n243",
+      "anchor": "debated",
+      "depth": 5,
+      "sentence": "debated.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n244",
+      "anchor": "whether",
+      "depth": 5,
+      "sentence": "whether you stay matters.",
+      "childIds": [
+        "n252",
+        "n253",
+        "n254"
+      ],
+      "subtreeWords": 4,
+      "estimatedSubtreeWords": 4
+    },
+    {
+      "id": "n245",
+      "anchor": "the",
+      "depth": 5,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n246",
+      "anchor": "object",
+      "depth": 5,
+      "sentence": "object.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n247",
+      "anchor": "qualifies",
+      "depth": 5,
+      "sentence": "qualifies for the discount immediately.",
+      "childIds": [
+        "n248",
+        "n249",
+        "n250",
+        "n251"
+      ],
+      "subtreeWords": 5,
+      "estimatedSubtreeWords": 4
+    },
+    {
+      "id": "n248",
+      "anchor": "for",
+      "depth": 6,
+      "sentence": "for.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n249",
+      "anchor": "the",
+      "depth": 6,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n250",
+      "anchor": "discount",
+      "depth": 6,
+      "sentence": "discount.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n251",
+      "anchor": "immediately",
+      "depth": 6,
+      "sentence": "immediately.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n252",
+      "anchor": "you",
+      "depth": 6,
+      "sentence": "you.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n253",
+      "anchor": "stay",
+      "depth": 6,
+      "sentence": "stay.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n254",
+      "anchor": "matters",
+      "depth": 6,
+      "sentence": "matters.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n255",
+      "anchor": "me",
+      "depth": 5,
+      "sentence": "me.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n256",
+      "anchor": "what",
+      "depth": 5,
+      "sentence": "what.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n257",
+      "anchor": "you",
+      "depth": 5,
+      "sentence": "you.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n258",
+      "anchor": "actually",
+      "depth": 5,
+      "sentence": "actually.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n259",
+      "anchor": "think",
+      "depth": 5,
+      "sentence": "think.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n260",
+      "anchor": "of",
+      "depth": 4,
+      "sentence": "of.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n261",
+      "anchor": "the",
+      "depth": 4,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n262",
+      "anchor": "road",
+      "depth": 4,
+      "sentence": "road.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n263",
+      "anchor": "brings",
+      "depth": 4,
+      "sentence": "brings warmth to every guest.",
+      "childIds": [
+        "n266",
+        "n267",
+        "n268",
+        "n269"
+      ],
+      "subtreeWords": 17,
+      "estimatedSubtreeWords": 15
+    },
+    {
+      "id": "n264",
+      "anchor": "us",
+      "depth": 4,
+      "sentence": "us.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n265",
+      "anchor": "home",
+      "depth": 4,
+      "sentence": "home.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n266",
+      "anchor": "warmth",
+      "depth": 5,
+      "sentence": "warmth.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n267",
+      "anchor": "to",
+      "depth": 5,
+      "sentence": "to.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n268",
+      "anchor": "every",
+      "depth": 5,
+      "sentence": "every student brought a notebook, a pencil, and lunch today.",
+      "childIds": [
+        "n273",
+        "n274",
+        "n275",
+        "n276",
+        "n277",
+        "n278",
+        "n279",
+        "n280",
+        "n281"
+      ],
+      "subtreeWords": 10,
+      "estimatedSubtreeWords": 9
+    },
+    {
+      "id": "n269",
+      "anchor": "guest",
+      "depth": 5,
+      "sentence": "guest rooms fill quickly.",
+      "childIds": [
+        "n270",
+        "n271",
+        "n272"
+      ],
+      "subtreeWords": 4,
+      "estimatedSubtreeWords": 5
+    },
+    {
+      "id": "n270",
+      "anchor": "rooms",
+      "depth": 6,
+      "sentence": "rooms.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n271",
+      "anchor": "fill",
+      "depth": 6,
+      "sentence": "fill.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n272",
+      "anchor": "quickly",
+      "depth": 6,
+      "sentence": "quickly.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n273",
+      "anchor": "student",
+      "depth": 6,
+      "sentence": "student.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n274",
+      "anchor": "brought",
+      "depth": 6,
+      "sentence": "brought.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n275",
+      "anchor": "a",
+      "depth": 6,
+      "sentence": "a.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n276",
+      "anchor": "notebook",
+      "depth": 6,
+      "sentence": "notebook.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n277",
+      "anchor": "a",
+      "depth": 6,
+      "sentence": "a.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n278",
+      "anchor": "pencil",
+      "depth": 6,
+      "sentence": "pencil.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n279",
+      "anchor": "and",
+      "depth": 6,
+      "sentence": "and.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n280",
+      "anchor": "lunch",
+      "depth": 6,
+      "sentence": "lunch.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n281",
+      "anchor": "today",
+      "depth": 6,
+      "sentence": "today.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n282",
+      "anchor": "dog",
+      "depth": 6,
+      "sentence": "dog.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n283",
+      "anchor": "barked",
+      "depth": 6,
+      "sentence": "barked.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n284",
+      "anchor": "the",
+      "depth": 3,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n285",
+      "anchor": "years",
+      "depth": 3,
+      "sentence": "years.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n286",
+      "anchor": "rivers",
+      "depth": 3,
+      "sentence": "rivers.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n287",
+      "anchor": "carved",
+      "depth": 3,
+      "sentence": "carved.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n288",
+      "anchor": "canyons",
+      "depth": 3,
+      "sentence": "canyons carve ancient stone beneath rivers.",
+      "childIds": [
+        "n289",
+        "n290",
+        "n291",
+        "n292",
+        "n293"
+      ],
+      "subtreeWords": 6,
+      "estimatedSubtreeWords": 7
+    },
+    {
+      "id": "n289",
+      "anchor": "carve",
+      "depth": 4,
+      "sentence": "carve.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n290",
+      "anchor": "ancient",
+      "depth": 4,
+      "sentence": "ancient.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n291",
+      "anchor": "stone",
+      "depth": 4,
+      "sentence": "stone.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n292",
+      "anchor": "beneath",
+      "depth": 4,
+      "sentence": "beneath.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n293",
+      "anchor": "rivers",
+      "depth": 4,
+      "sentence": "rivers.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n294",
+      "anchor": "you",
+      "depth": 5,
+      "sentence": "you.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n295",
+      "anchor": "surprised",
+      "depth": 5,
+      "sentence": "surprised.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n296",
+      "anchor": "when",
+      "depth": 5,
+      "sentence": "when.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n297",
+      "anchor": "the",
+      "depth": 5,
+      "sentence": "the.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n298",
+      "anchor": "results",
+      "depth": 5,
+      "sentence": "results.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n299",
+      "anchor": "finally",
+      "depth": 5,
+      "sentence": "finally.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    },
+    {
+      "id": "n300",
+      "anchor": "arrived",
+      "depth": 5,
+      "sentence": "arrived.",
+      "childIds": [],
+      "subtreeWords": 1,
+      "estimatedSubtreeWords": 1
+    }
+  ],
+  "source": {
+    "kind": "llm",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-11-23T20:32:56.145Z"
+  }
+}
