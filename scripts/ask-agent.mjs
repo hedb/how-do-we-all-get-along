@@ -3,7 +3,7 @@
 import { parseArgs } from 'node:util';
 import { readFile, writeFile } from 'node:fs/promises';
 import Anthropic from '@anthropic-ai/sdk';
-import { AGENT_TOOLS } from '../src/llm-agent.ts';
+import { AGENT_TOOLS, REPORT_TOOL, REPORT_TOOL_V1 } from '../src/llm-agent.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -21,8 +21,10 @@ const last = transcript.at(-1);
 if (last?.role === 'user' && Array.isArray(last.content)) last.content.push(ask);
 else transcript.push({ role: 'user', content: [ask] });
 
+const model = record.config.models?.[values.agent] ?? record.config.model;
+if (!model.startsWith('claude')) { console.error(`${values.agent} ran on ${model}; this script asks Claude models only.`); process.exit(1); }
 const response = await new Anthropic().messages.create({
-  model: record.config.model, max_tokens: 4000, tools: AGENT_TOOLS, messages: transcript,
+  model, max_tokens: 4000, tools: (record.config.reportTool ?? record.config.forbid) ? [...AGENT_TOOLS, record.config.reportToolName === REPORT_TOOL.name ? REPORT_TOOL : REPORT_TOOL_V1] : AGENT_TOOLS, messages: transcript,
   system: [{ type: 'text', text: record.prompts[values.agent] }],
   thinking: { type: 'adaptive', display: 'summarized' },
 });
@@ -30,7 +32,7 @@ const thinking = response.content.filter((b) => b.type === 'thinking').map((b) =
 const answer = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
 const out = file.replace(/\.json$/, `.exit-${values.agent}.json`);
 await writeFile(out, `${JSON.stringify({ record: file, agent: values.agent, question: values.question, thinking, answer, stop: response.stop_reason }, null, 2)}\n`);
-console.log(`${values.agent} (${record.config.model})\n`);
+console.log(`${values.agent} (${model})\n`);
 if (thinking) console.log(`[thinking summary]\n${thinking}\n`);
 console.log(answer || `(no text; stop reason ${response.stop_reason})`);
 console.log(`\nSaved: ${out}`);

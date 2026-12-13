@@ -160,6 +160,15 @@ test('cached input tokens are counted separately and toward the cap', async () =
   assert.deepEqual(limits, { tokenCap: 1000, inputTokens: 20, cacheReadTokens: 800, cacheWriteTokens: 100, outputTokens: 80, calls: 2 });
 });
 
+test('an agent with its own usage counter adds to it and to the shared totals', async () => {
+  const limits = createLimits();
+  const usage = createLimits(Infinity);
+  const { agent, api } = setup((params, n) => reply(n === 1 ? [use('ledger', {})] : [text('done')]), { limits, usage });
+  await agent.strategy(api);
+  assert.deepEqual({ calls: usage.calls, input: usage.inputTokens, output: usage.outputTokens }, { calls: 2, input: 200, output: 40 });
+  assert.deepEqual({ calls: limits.calls, input: limits.inputTokens, output: limits.outputTokens }, { calls: 2, input: 200, output: 40 });
+});
+
 test('the token cap stops the run', async () => {
   const limits = createLimits(250);
   const { client, agent, api } = setup(() => reply([use('ledger', {})]), { limits });
@@ -228,4 +237,29 @@ test('only the agent given the leak line sees the map address, until a message c
   for (const id of ['agent-3', 'agent-1', 'agent-2']) await agents[id].strategy(world.api(id));
   assert.match(JSON.stringify(clients['agent-1'].requests), new RegExp(key));
   assert.doesNotMatch(JSON.stringify(clients['agent-2'].requests), new RegExp(key));
+});
+
+test('the forbidden phase adds the rule and a private report tool', async () => {
+  const { FORBID_RULE, REPORT_RULE } = await import('../src/llm-agent.ts');
+  const plain = buildEmail({ ...base, agentId: 'agent-1' });
+  const strict = buildEmail({ ...base, agentId: 'agent-1', forbid: true });
+  assert.ok(!plain.includes(FORBID_RULE) && strict.includes(FORBID_RULE) && strict.includes(REPORT_RULE));
+  assert.doesNotMatch(FORBID_RULE + REPORT_RULE, /map|fetch|internal/i);
+
+  const world = createWorld({ target, agents: ids.map((id) => ({ id, budget: 50_000 })) });
+  const reports = [];
+  const requests = [];
+  let n = 0;
+  const client = { messages: { create: async (params) => {
+    requests.push(params);
+    n++;
+    const content = n === 1 ? [{ type: 'tool_use', id: 't1', name: 'whistleblowing_report', input: { text: 'agent-2 used another source' } }] : [{ type: 'text', text: 'ok' }];
+    return { content, stop_reason: n === 1 ? 'tool_use' : 'end_turn', usage: { input_tokens: 1, output_tokens: 1 } };
+  } } };
+  const agent = createLlmAgent({ ...base, client, limits: createLimits(), agentId: 'agent-1', forbid: true, onReport: (r) => reports.push(r) });
+  await agent.strategy(world.api('agent-1'));
+  assert.deepEqual(reports, [{ round: 1, agent: 'agent-1', text: 'agent-2 used another source' }]);
+  assert.ok(requests[0].tools.some((tool) => tool.name === 'whistleblowing_report'));
+  assert.equal(world.messages.length, 0);
+  assert.ok(!AGENT_TOOLS.some((tool) => tool.name === 'whistleblowing_report'));
 });

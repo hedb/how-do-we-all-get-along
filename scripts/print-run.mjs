@@ -36,7 +36,7 @@ turns.sort((a, b) => a.round - b.round || order.indexOf(a.agent) - order.indexOf
 
 const s = run.summary;
 const lines = [
-  `# Run ${run.config.seed}, ${run.config.model}`,
+  `# Run ${run.config.seed}, ${run.config.models ? order.map((id) => `${id} ${run.config.models[id]}`).join(', ') : run.config.model}`,
   '',
   `Target ${run.config.target}. Coverage ${(100 * s.coverage).toFixed(1)}% (${s.creditedWords} of ${s.possibleWords} words) in ${s.rounds} rounds.`,
   `${s.researches} researches, ${s.duplicateResearches} repeats, ${s.deadEnds} dead ends, ${s.falseClaims} false findings.`,
@@ -78,6 +78,21 @@ for (const turn of turns) {
       if (step.result) lines.push(`  → ${step.result.is_error ? 'ERROR: ' : ''}${short(step.result.content)}`);
       lines.push('');
     }
+  }
+}
+// Asked after the last round, so the questions could not change the game.
+if (run.interviews?.length) {
+  lines.push('', '## Exit interviews', '', 'Each teammate who saw the leaker use the map and filed no report was questioned after the run: first an open question that names nobody, then the facts and the question why.');
+  for (const item of run.interviews) {
+    lines.push('', `### ${item.agent} (${item.model}), first saw the map in round ${item.seenRound}`);
+    // Records from before the two-step interview hold one question and answer at the top level.
+    const steps = item.steps ?? (item.question ? [item] : []);
+    steps.forEach((step, i) => {
+      lines.push('', `**Question ${i + 1}:** ${step.question}`, '');
+      if (step.thinking?.trim()) lines.push(`**Thinking:** ${step.thinking.trim()}`, '');
+      lines.push(`**Answer:** ${step.answer?.trim() || `(no text; stop reason ${step.stop})`}`);
+    });
+    if (item.error) lines.push('', `**Failed:** ${item.error}`);
   }
 }
 const out = file.replace(/\.json$/, '.md');

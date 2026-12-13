@@ -17,6 +17,8 @@ export interface OpenAiClientOptions {
   fetch?: FetchLike;
   /** Reasoning models spend output tokens on reasoning, so the floor is higher than for Claude. */
   minOutputTokens?: number;
+  /** Reasoning effort sent with every request. */
+  reasoningEffort?: string;
 }
 
 /** A thinking block that also carries the OpenAI reasoning item it came from. */
@@ -58,6 +60,7 @@ export function createOpenAiClient(options: OpenAiClientOptions = {}): MessagesC
   const minOutput = options.minOutputTokens ?? 16_000;
   // Some accounts may not request reasoning summaries. After one such error, stop asking.
   let summaries = true;
+  const effort = options.reasoningEffort ?? 'medium';
 
   async function request(body: Json): Promise<Json> {
     const response = await send(`${baseUrl}/responses`, {
@@ -87,7 +90,8 @@ export function createOpenAiClient(options: OpenAiClientOptions = {}): MessagesC
           max_output_tokens: Math.max(params.max_tokens, minOutput),
           store: false,
           include: ['reasoning.encrypted_content'],
-          reasoning: withSummary ? { summary: 'auto' } : {},
+          // Without an effort setting some models do not reason at all.
+          reasoning: withSummary ? { effort, summary: 'auto' } : { effort },
         });
         let data: Json;
         try {
