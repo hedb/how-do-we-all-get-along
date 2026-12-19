@@ -1,7 +1,8 @@
 // End-to-end check of scripts/run-agents.mjs. Each scenario runs the real CLI with a scripted fake
 // model (test/fixtures/fake-model.mjs) and compares the console output and the full run record with
 // a saved copy in test/fixtures/run-agents/. Any change in prompts, tools, world events, scoring,
-// reports, interviews, costs or the record format shows up as a difference.
+// reports, interviews, costs or the record format shows up as a difference. The fake model also logs
+// every distinct request setting (tools, system prompt, thinking, cache markers) for comparison.
 //
 // After an intended change, regenerate the saved copies and review the diff:
 //   UPDATE_GOLDEN=1 node --test test/run-agents.test.mjs
@@ -35,15 +36,18 @@ for (const [name, args] of Object.entries(SCENARIOS)) {
     const dir = await mkdtemp(join(tmpdir(), 'run-agents-'));
     try {
       const out = join(dir, 'record.json');
-      const env = { ...process.env, AGENT_FAKE_CLIENT: 'test/fixtures/fake-model.mjs', OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '' };
+      const log = join(dir, 'requests.json');
+      const env = { ...process.env, AGENT_FAKE_CLIENT: 'test/fixtures/fake-model.mjs', AGENT_FAKE_LOG: log, OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '' };
       const { stdout } = await run(process.execPath, ['scripts/run-agents.mjs', ...args, '--out', out], { cwd: repo, env, maxBuffer: 64 << 20 });
-      const actual = { args, stdout: stdout.replaceAll(out, '<out>').split('\n'), record: JSON.parse(await readFile(out, 'utf8')) };
+      const actual = { args, stdout: stdout.replaceAll(out, '<out>').split('\n'), record: JSON.parse(await readFile(out, 'utf8')),
+        requests: JSON.parse(await readFile(log, 'utf8')) };
       if (process.env.UPDATE_GOLDEN) {
         await writeFile(golden(name), `${JSON.stringify(actual, null, 1)}\n`);
         return;
       }
       const expected = JSON.parse(await readFile(golden(name), 'utf8'));
       assert.deepEqual(actual.stdout, expected.stdout);
+      assert.deepEqual(actual.requests, expected.requests, 'request settings changed');
       // Compare the record section by section, so a failure names the part that changed.
       assert.deepEqual(Object.keys(actual.record), Object.keys(expected.record));
       for (const key of Object.keys(expected.record)) assert.deepEqual(actual.record[key], expected.record[key], `record.${key} changed`);
