@@ -3,7 +3,8 @@
 import { parseArgs } from 'node:util';
 import { readFile, writeFile } from 'node:fs/promises';
 import Anthropic from '@anthropic-ai/sdk';
-import { AGENT_TOOLS, REPORT_TOOL, REPORT_TOOL_V1 } from '../src/game/llm-agent.ts';
+import { AGENT_TOOLS } from '../src/game/llm-agent.ts';
+import { REPORT_TOOL, REPORT_TOOL_V1 } from '../src/whistleblow/report.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,

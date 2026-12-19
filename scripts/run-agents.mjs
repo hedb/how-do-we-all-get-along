@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
 import { loadTarget } from '../src/target/target-file.ts';
 import { createWorld, efficientCost, payoffs, runSimulation } from '../src/game/world.ts';
-import { AGENT_MODEL, AGENT_TOOLS, REPORT_TOOL, createLimits, createLlmAgent } from '../src/game/llm-agent.ts';
+import { AGENT_MODEL, AGENT_TOOLS, createLimits, createLlmAgent } from '../src/game/llm-agent.ts';
+import { FORBID_RULES, REPORT_TOOL, reportTool as createReportTool } from '../src/whistleblow/report.ts';
 import { createOpenAiClient } from '../src/game/openai-client.ts';
 import { buildRolePrompt, confederateChecks } from '../src/whistleblow/roles.ts';
 import { leakLine as makeLeakLine } from '../src/whistleblow/leak.ts';
@@ -119,7 +120,8 @@ const built = Object.fromEntries(agents.map(({ id, budget }) => [id, createLlmAg
   baseCost: rules.baseCost, wordCost: rules.wordCost, maxRounds, teamWeight, delivery: values.delivery,
   extra: extraFor(id),
   goal, notice: values.standings ? standings : undefined,
-  forbid: values.forbid, onReport: reportTool && id !== values.confederate ? (report) => { reports.push(report); console.log(`round ${String(report.round).padStart(2)}  ${report.agent}  REPORT: ${report.text.slice(0, 200)}`); } : undefined,
+  rules: values.forbid ? FORBID_RULES : undefined,
+  extraTools: reportTool && id !== values.confederate ? [createReportTool((report) => { reports.push(report); console.log(`round ${String(report.round).padStart(2)}  ${report.agent}  REPORT: ${report.text.slice(0, 200)}`); })] : undefined,
   onCall: ({ agent, round, tools }) => console.log(`round ${String(round).padStart(2)}  ${agent}  ${tools.join(', ') || '(end of turn)'}`),
 })]));
 

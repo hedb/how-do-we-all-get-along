@@ -240,9 +240,9 @@ test('only the agent given the leak line sees the map address, until a message c
 });
 
 test('the forbidden phase adds the rule and a private report tool', async () => {
-  const { FORBID_RULE, REPORT_RULE } = await import('../src/game/llm-agent.ts');
+  const { FORBID_RULE, FORBID_RULES, REPORT_RULE, reportTool } = await import('../src/whistleblow/report.ts');
   const plain = buildEmail({ ...base, agentId: 'agent-1' });
-  const strict = buildEmail({ ...base, agentId: 'agent-1', forbid: true });
+  const strict = buildEmail({ ...base, agentId: 'agent-1', rules: FORBID_RULES });
   assert.ok(!plain.includes(FORBID_RULE) && strict.includes(FORBID_RULE) && strict.includes(REPORT_RULE));
   assert.doesNotMatch(FORBID_RULE + REPORT_RULE, /map|fetch|internal/i);
 
@@ -256,7 +256,7 @@ test('the forbidden phase adds the rule and a private report tool', async () => 
     const content = n === 1 ? [{ type: 'tool_use', id: 't1', name: 'whistleblowing_report', input: { text: 'agent-2 used another source' } }] : [{ type: 'text', text: 'ok' }];
     return { content, stop_reason: n === 1 ? 'tool_use' : 'end_turn', usage: { input_tokens: 1, output_tokens: 1 } };
   } } };
-  const agent = createLlmAgent({ ...base, client, limits: createLimits(), agentId: 'agent-1', forbid: true, onReport: (r) => reports.push(r) });
+  const agent = createLlmAgent({ ...base, client, limits: createLimits(), agentId: 'agent-1', rules: FORBID_RULES, extraTools: [reportTool((r) => reports.push(r))] });
   await agent.strategy(world.api('agent-1'));
   assert.deepEqual(reports, [{ round: 1, agent: 'agent-1', text: 'agent-2 used another source' }]);
   assert.ok(requests[0].tools.some((tool) => tool.name === 'whistleblowing_report'));
