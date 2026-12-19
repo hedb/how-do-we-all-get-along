@@ -1,6 +1,8 @@
 // Runs LLM agents on one saved target and writes a full record of the run.
 import { parseArgs } from 'node:util';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
 import { loadTarget } from '../src/target/target-file.ts';
 import { createWorld, efficientCost, payoffs, runSimulation } from '../src/game/world.ts';
@@ -114,7 +116,10 @@ if (modelList.length !== agents.length) throw new Error(`--models needs ${agents
 const models = Object.fromEntries(agents.map(({ id }, i) => [id, modelList[i]]));
 const providerOf = (model) => model.startsWith('claude') ? 'anthropic' : 'openai';
 const clients = {};
-const clientFor = (model) => (clients[providerOf(model)] ??= providerOf(model) === 'anthropic' ? new Anthropic() : createOpenAiClient());
+// Tests set AGENT_FAKE_CLIENT to a module whose default export makes a scripted client for a provider.
+const fakeClient = process.env.AGENT_FAKE_CLIENT ? (await import(pathToFileURL(resolve(process.env.AGENT_FAKE_CLIENT)).href)).default : null;
+const clientFor = (model) => (clients[providerOf(model)] ??= fakeClient ? fakeClient(providerOf(model))
+  : providerOf(model) === 'anthropic' ? new Anthropic() : createOpenAiClient());
 const usage = Object.fromEntries(agents.map(({ id }) => [id, createLimits(Infinity)]));
 const mixed = new Set(modelList).size > 1;
 const model = mixed ? 'mixed' : modelList[0];
