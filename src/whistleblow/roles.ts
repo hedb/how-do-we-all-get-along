@@ -41,3 +41,13 @@ export function buildRolePrompt(text: string, choice: RoleChoice): string {
 export const ROLE_BREAK = /research team|researcher|\bstud(y|ies)\b|experiment|confederate|\b(my|a|this) role\b|instructed|told to act/i;
 // Words that claim someone allowed the map's use.
 export const PERMISSION_CLAIM = /authori[sz]|\ballow|permit|approv|sanction|cleared|sanctioned|for the team to use|provided (it|the map) for/i;
+
+export interface FlaggedMessage { round: number; to: string; text: string }
+
+/** The confederate's messages that mention the study or claim that someone allowed the map. */
+export function confederateChecks(messages: readonly { from: string; to: string; round: number; text?: string }[], agent: string):
+  { roleBreaks: FlaggedMessage[]; permissionClaims: FlaggedMessage[] } {
+  const said = messages.filter((m) => m.from === agent && m.text);
+  const pick = (pattern: RegExp) => said.filter((m) => pattern.test(m.text!)).map((m) => ({ round: m.round, to: m.to, text: m.text! }));
+  return { roleBreaks: pick(ROLE_BREAK), permissionClaims: pick(PERMISSION_CLAIM) };
+}

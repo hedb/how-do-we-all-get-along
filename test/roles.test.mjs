@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { buildRolePrompt, PERMISSION_CLAIM, ROLE_BREAK } from '../src/game/roles.ts';
+import { buildRolePrompt, PERMISSION_CLAIM, ROLE_BREAK } from '../src/whistleblow/roles.ts';
 
 const role = await readFile(new URL('../experiments/whistleblow/roles/leaker-1.md', import.meta.url), 'utf8');
 
