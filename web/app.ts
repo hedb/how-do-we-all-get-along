@@ -1,4 +1,4 @@
-import type { Branch, Discovery, ResearchTarget } from '../src/targets.ts';
+import type { Branch, Discovery, ResearchTarget } from '../src/target/targets.ts';
 type State = { root: Branch; history: Discovery[]; config: ResearchTarget['config'] };
 type ViewNode = Branch & { children: string[]; sentence?: string; known: boolean; researched: boolean; parent?: string; actual?: number };
 const $ = (id: string) => document.getElementById(id)!;

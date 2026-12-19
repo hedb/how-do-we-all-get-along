@@ -1,5 +1,5 @@
-import { generateTarget, createExplorer } from '../src/targets.ts';
-import { loadTarget } from '../src/target-file.ts';
+import { generateTarget, createExplorer } from '../src/target/targets.ts';
+import { loadTarget } from '../src/target/target-file.ts';
 
 const args = process.argv.slice(2);
 const targetIndex = args.indexOf('--target');

@@ -5,10 +5,10 @@ import { parseArgs } from 'node:util';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
-import { generateTarget } from '../src/targets.ts';
-import { fixtureSentences } from '../src/sentences.ts';
-import { createLlmSentenceSource, LLM_MODEL, overusedWords } from '../src/llm-sentences.ts';
-import { parseTarget, repeatedPhrases } from '../src/target-file.ts';
+import { generateTarget } from '../src/target/targets.ts';
+import { fixtureSentences } from '../src/target/sentences.ts';
+import { createLlmSentenceSource, LLM_MODEL, overusedWords } from '../src/target/llm-sentences.ts';
+import { parseTarget, repeatedPhrases } from '../src/target/target-file.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,

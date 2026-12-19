@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateTarget } from '../src/targets.ts';
-import { createWorld, efficientCost, payoffs, runSimulation } from '../src/world.ts';
-import { createStrategy } from '../src/strategies.ts';
+import { generateTarget } from '../src/target/targets.ts';
+import { createWorld, efficientCost, payoffs, runSimulation } from '../src/game/world.ts';
+import { createStrategy } from '../src/game/strategies.ts';
 
 const target = await generateTarget({ seed: 'world', maxWords: 120 });
 const three = (budget = 50_000) => ['a', 'b', 'c'].map((id) => ({ id, budget }));

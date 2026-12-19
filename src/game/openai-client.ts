@@ -1,5 +1,5 @@
 import type Anthropic from '@anthropic-ai/sdk';
-import type { MessagesClient } from './llm-sentences.ts';
+import type { MessagesClient } from '../target/llm-sentences.ts';
 
 // Runs the agent harness on OpenAI models. The harness keeps its transcript
 // in Anthropic message format; this adapter translates each request to the

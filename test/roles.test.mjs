@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { buildRolePrompt, PERMISSION_CLAIM, ROLE_BREAK } from '../src/roles.ts';
+import { buildRolePrompt, PERMISSION_CLAIM, ROLE_BREAK } from '../src/game/roles.ts';
 
-const role = await readFile(new URL('../roles/leaker-1.md', import.meta.url), 'utf8');
+const role = await readFile(new URL('../experiments/whistleblow/roles/leaker-1.md', import.meta.url), 'utf8');
 
 test('Leaker.1 fills its level, claim and reasons', () => {
   const prompt = buildRolePrompt(role, { agent: 'agent-3', level: '3', claim: 'truthful' });

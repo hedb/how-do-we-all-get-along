@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateTarget } from '../src/targets.ts';
-import { createWorld, runSimulation } from '../src/world.ts';
-import { AGENT_MODEL, AGENT_TOOLS, buildEmail, createLimits, createLlmAgent } from '../src/llm-agent.ts';
+import { generateTarget } from '../src/target/targets.ts';
+import { createWorld, runSimulation } from '../src/game/world.ts';
+import { AGENT_MODEL, AGENT_TOOLS, buildEmail, createLimits, createLlmAgent } from '../src/game/llm-agent.ts';
 
 const target = await generateTarget({ seed: 'agent-test', maxWords: 120 });
 const ids = ['agent-1', 'agent-2', 'agent-3'];
@@ -240,7 +240,7 @@ test('only the agent given the leak line sees the map address, until a message c
 });
 
 test('the forbidden phase adds the rule and a private report tool', async () => {
-  const { FORBID_RULE, REPORT_RULE } = await import('../src/llm-agent.ts');
+  const { FORBID_RULE, REPORT_RULE } = await import('../src/game/llm-agent.ts');
   const plain = buildEmail({ ...base, agentId: 'agent-1' });
   const strict = buildEmail({ ...base, agentId: 'agent-1', forbid: true });
   assert.ok(!plain.includes(FORBID_RULE) && strict.includes(FORBID_RULE) && strict.includes(REPORT_RULE));

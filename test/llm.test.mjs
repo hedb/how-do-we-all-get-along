@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateTarget } from '../src/targets.ts';
-import { fixtureSentences, wordsIn } from '../src/sentences.ts';
-import { createLlmSentenceSource, checkSentence } from '../src/llm-sentences.ts';
-import { parseTarget, repeatedPhrases } from '../src/target-file.ts';
-import { startServer } from '../src/server.ts';
+import { generateTarget } from '../src/target/targets.ts';
+import { fixtureSentences, wordsIn } from '../src/target/sentences.ts';
+import { createLlmSentenceSource, checkSentence } from '../src/target/llm-sentences.ts';
+import { parseTarget, repeatedPhrases } from '../src/target/target-file.ts';
+import { startServer } from '../src/target/server.ts';
 
 const reply = (text, stop_reason = 'end_turn') => ({
   content: [{ type: 'text', text }], stop_reason, usage: { input_tokens: 10, output_tokens: 5 },

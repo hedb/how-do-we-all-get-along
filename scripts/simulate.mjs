@@ -2,10 +2,10 @@
 // Purpose: check that communication improves the result, and show which
 // mechanism the improvement comes from, before LLM agents are added.
 import { parseArgs } from 'node:util';
-import { generateTarget } from '../src/targets.ts';
-import { loadTarget } from '../src/target-file.ts';
-import { createWorld, efficientCost, runSimulation } from '../src/world.ts';
-import { createStrategy } from '../src/strategies.ts';
+import { generateTarget } from '../src/target/targets.ts';
+import { loadTarget } from '../src/target/target-file.ts';
+import { createWorld, efficientCost, runSimulation } from '../src/game/world.ts';
+import { createStrategy } from '../src/game/strategies.ts';
 
 const { values } = parseArgs({
   options: {

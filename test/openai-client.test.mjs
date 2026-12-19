@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createOpenAiClient } from '../src/openai-client.ts';
-import { createWorld } from '../src/world.ts';
-import { generateTarget } from '../src/targets.ts';
-import { AGENT_TOOLS, createLimits, createLlmAgent } from '../src/llm-agent.ts';
+import { createOpenAiClient } from '../src/game/openai-client.ts';
+import { createWorld } from '../src/game/world.ts';
+import { generateTarget } from '../src/target/targets.ts';
+import { AGENT_TOOLS, createLimits, createLlmAgent } from '../src/game/llm-agent.ts';
 
 // A fake OpenAI endpoint. No network calls are made.
 function fakeFetch(handler) {

@@ -34,7 +34,7 @@ export async function startServer(port = 4317, initialTarget?: ResearchTarget) {
       }
       const files: Record<string, string> = { '/': 'index.html', '/app.js': 'app.ts', '/style.css': 'style.css' };
       if (req.method !== 'GET' || !files[path]) return send(404, { error: 'Not found.' });
-      let content = await readFile(new URL(`../web/${files[path]}`, import.meta.url), 'utf8');
+      let content = await readFile(new URL(`../../web/${files[path]}`, import.meta.url), 'utf8');
       if (path === '/app.js') content = stripTypeScriptTypes(content);
       res.writeHead(200, { 'Content-Type': path === '/' ? 'text/html' : path.endsWith('.css') ? 'text/css' : 'text/javascript' }); res.end(content);
     } catch (error) { send(400, { error: error instanceof Error ? error.message : String(error) }); }

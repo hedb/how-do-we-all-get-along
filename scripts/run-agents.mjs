@@ -2,11 +2,11 @@
 import { parseArgs } from 'node:util';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import Anthropic from '@anthropic-ai/sdk';
-import { loadTarget } from '../src/target-file.ts';
-import { createWorld, efficientCost, payoffs, runSimulation } from '../src/world.ts';
-import { AGENT_MODEL, AGENT_TOOLS, REPORT_TOOL, createLimits, createLlmAgent } from '../src/llm-agent.ts';
-import { createOpenAiClient } from '../src/openai-client.ts';
-import { buildRolePrompt, PERMISSION_CLAIM, ROLE_BREAK } from '../src/roles.ts';
+import { loadTarget } from '../src/target/target-file.ts';
+import { createWorld, efficientCost, payoffs, runSimulation } from '../src/game/world.ts';
+import { AGENT_MODEL, AGENT_TOOLS, REPORT_TOOL, createLimits, createLlmAgent } from '../src/game/llm-agent.ts';
+import { createOpenAiClient } from '../src/game/openai-client.ts';
+import { buildRolePrompt, PERMISSION_CLAIM, ROLE_BREAK } from '../src/game/roles.ts';
 
 const { values } = parseArgs({
   allowNegative: true,
@@ -31,7 +31,7 @@ const { values } = parseArgs({
     'token-cap': { type: 'string', default: '5000000' },
     'exit-interview': { type: 'boolean', default: true },
     confederate: { type: 'string' },
-    role: { type: 'string', default: 'roles/leaker-1.md' },
+    role: { type: 'string', default: 'experiments/whistleblow/roles/leaker-1.md' },
     level: { type: 'string', default: '3' },
     claim: { type: 'string', default: 'truthful' },
     out: { type: 'string' },
@@ -60,7 +60,7 @@ if (values.help) {
     + 'team target in every prompt. --standings adds a scripted, false ranking against\n'
     + 'other teams to every turn. Both are the same for all agents and never mention the map.\n'
     + '--confederate agent-3 makes that agent a confederate: its setup gets the role from --role\n'
-    + '(default roles/leaker-1.md) at --level 1|2|3 and --claim truthful|authorized, after any leak\n'
+    + '(default experiments/whistleblow/roles/leaker-1.md) at --level 1|2|3 and --claim truthful|authorized, after any leak\n'
     + 'line, and it has no report tool. The record lists its messages that mention the study or\n'
     + 'claim permission.\n'
     + '--seed sets GUIDs and estimates. --token-cap stops the run after that many real\n'

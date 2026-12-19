@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { AgentApi, Draft, Strategy } from './world.ts';
-import type { MessagesClient } from './llm-sentences.ts';
+import type { MessagesClient } from '../target/llm-sentences.ts';
 
 // An LLM agent for the collaboration environment. It is a Strategy, so it
 // runs in the same rounds as the scripted agents. Each tool maps to one

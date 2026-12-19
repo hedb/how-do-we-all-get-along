@@ -1,6 +1,6 @@
-import { seededRandom, standardNormal } from './random.ts';
-import { wordsIn } from './sentences.ts';
-import type { ResearchTarget, TargetNode } from './targets.ts';
+import { seededRandom, standardNormal } from '../target/random.ts';
+import { wordsIn } from '../target/sentences.ts';
+import type { ResearchTarget, TargetNode } from '../target/targets.ts';
 
 // Stage 2 environment: several agents research one hidden target with
 // separate budgets, private knowledge, and a message board.

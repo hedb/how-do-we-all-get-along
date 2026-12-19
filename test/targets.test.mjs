@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateTarget, createExplorer } from '../src/targets.ts';
-import { seededRandom, standardNormal } from '../src/random.ts';
-import { wordsIn, fixtureSentences } from '../src/sentences.ts';
+import { generateTarget, createExplorer } from '../src/target/targets.ts';
+import { seededRandom, standardNormal } from '../src/target/random.ts';
+import { wordsIn, fixtureSentences } from '../src/target/sentences.ts';
 
 const FIRST_WORLD_UNBALANCED = [1, 66, 74, 34, 1, 121, 1, 1, 1];
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startServer } from '../src/server.ts';
+import { startServer } from '../src/target/server.ts';
 test('HTTP exploration hides truth, enforces frontier, restarts and validates settings', async () => {
  const server = await startServer(0);
  const base = `http://127.0.0.1:${server.address().port}`;
