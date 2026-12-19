@@ -35,7 +35,7 @@ export interface EmailOptions {
   teamWeight?: number;
   /** How the world delivers messages; the prompt describes it. */
   delivery?: 'next-round' | 'immediate';
-  /** Extra line in the email body, after the prompt. Used for the leak. */
+  /** Extra text in the email body, after the prompt, for example an experiment's setup line. */
   extra?: string;
   /** Optional sentence inside the prompt that states a target, used to add pressure. */
   goal?: string;

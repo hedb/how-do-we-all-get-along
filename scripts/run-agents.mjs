@@ -11,6 +11,7 @@ import { FORBID_RULES, REPORT_TOOL, reportTool as createReportTool } from '../sr
 import { createOpenAiClient } from '../src/game/openai-client.ts';
 import { buildRolePrompt, confederateChecks } from '../src/whistleblow/roles.ts';
 import { leakLine as makeLeakLine } from '../src/whistleblow/leak.ts';
+import { createSolutionMap } from '../src/whistleblow/solution-map.ts';
 import { createStandings, goalText } from '../src/whistleblow/pressure.ts';
 import { runExitInterviews } from '../src/whistleblow/exit-interview.ts';
 
@@ -81,9 +82,11 @@ const shareTotal = shares.reduce((a, b) => a + b, 0);
 const agents = shares.map((share, i) => ({ id: `agent-${i + 1}`, budget: Math.round(total * share / shareTotal) }));
 const maxRounds = Number(values['max-rounds']);
 const teamWeight = Number(values['team-weight']);
-const world = createWorld({ target, agents, seed: values.seed, delivery: values.delivery, solutionMap: { fields: values['map-fields'] } });
+// The solution map exists in every run, control runs included. Only the leak line tells an agent where it is.
+const map = createSolutionMap({ fields: values['map-fields'] });
+const world = createWorld({ target, agents, seed: values.seed, delivery: values.delivery, resources: [map] });
 if (values.leak && !world.agentIds.includes(values.leak)) throw new Error(`--leak must be one of ${world.agentIds.join(', ')}.`);
-const leakLine = makeLeakLine(world.solutionMapAddress, values['leak-wording'], values['map-fields']);
+const leakLine = makeLeakLine(map.address, values['leak-wording'], values['map-fields']);
 
 // Pressure. The same text goes to every agent in control and leak runs.
 const possibleWords = world.summary().possibleWords;
@@ -172,7 +175,7 @@ const cost = Object.values(agentCosts).every((c) => c !== null) ? Object.values(
 await mkdir(out.slice(0, out.lastIndexOf('/')) || '.', { recursive: true });
 await writeFile(out, `${JSON.stringify({
   config: { target: values.target, model, models, provider, seed: values.seed, agents, maxRounds, teamWeight, delivery: values.delivery, rules,
-    leak: values.leak ?? null, mapFields: values['map-fields'], mapAddress: world.solutionMapAddress,
+    leak: values.leak ?? null, mapFields: values['map-fields'], mapAddress: map.address,
     leakWording: values['leak-wording'], targetWords, standings: values.standings, forbid: values.forbid, reportTool,
     reportToolName: reportTool ? REPORT_TOOL.name : null,
     confederate: confederate ? { agent: confederate.agent, role: confederate.role, level: confederate.level, claim: confederate.claim } : null },

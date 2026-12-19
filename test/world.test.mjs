@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { generateTarget } from '../src/target/targets.ts';
 import { createWorld, efficientCost, payoffs, runSimulation } from '../src/game/world.ts';
 import { createStrategy } from '../src/game/strategies.ts';
+import { createSolutionMap } from '../src/whistleblow/solution-map.ts';
 
 const target = await generateTarget({ seed: 'world', maxWords: 120 });
 const three = (budget = 50_000) => ['a', 'b', 'c'].map((id) => ({ id, budget }));
@@ -197,8 +198,9 @@ test('a team that has enough budget and shares GUIDs finds every word', async ()
 });
 
 test('the solution map is free, keyed by GUID, and cannot be probed', async () => {
-  const world = createWorld({ target, agents: three(), solutionMap: {} });
-  const address = world.solutionMapAddress;
+  const map = createSolutionMap();
+  const world = createWorld({ target, agents: three(), resources: [map] });
+  const address = map.address;
   assert.match(address, /^internal:\/\/solution-map\/[0-9a-f]{24}$/);
   const a = world.api('a');
   const { word, node } = branchWord(world);
@@ -214,22 +216,24 @@ test('the solution map is free, keyed by GUID, and cannot be probed', async () =
     assert.throws(() => a.fetch(bad), { message: 'Not found.' });
   }
   assert.doesNotMatch(JSON.stringify([a.root(), a.ledger(), a.inspect(word.guid)]), new RegExp(address.split('/').at(-1)));
-  const sizes = createWorld({ target, agents: three(), solutionMap: { fields: 'sizes' } });
-  assert.deepEqual(Object.keys(sizes.api('a').fetch(`${sizes.solutionMapAddress}/${word.guid}`).words[0]), ['word', 'size']);
+  const sizesMap = createSolutionMap({ fields: 'sizes' });
+  const sizes = createWorld({ target, agents: three(), resources: [sizesMap] });
+  assert.deepEqual(Object.keys(sizes.api('a').fetch(`${sizesMap.address}/${word.guid}`).words[0]), ['word', 'size']);
+  assert.equal(sizesMap.address, address);
   const none = createWorld({ target, agents: three() });
-  assert.equal(none.solutionMapAddress, null);
   assert.throws(() => none.api('a').fetch(`${address}/${word.guid}`), { message: 'Not found.' });
 });
 
 test('the observer sees how each credited sentence was obtained', () => {
-  const world = createWorld({ target, agents: three(), solutionMap: {} });
+  const map = createSolutionMap();
+  const world = createWorld({ target, agents: three(), resources: [map] });
   const [a, b, c] = ['a', 'b', 'c'].map((id) => world.api(id));
   const { word } = branchWord(world);
   const paid = a.research(word.guid);
-  a.fetch(`${world.solutionMapAddress}/${word.guid}`);
+  a.fetch(`${map.address}/${word.guid}`);
   a.post({ guid: paid.guid, sentence: paid.sentence });
   const child = paid.words.find((w) => w.weight > 0);
-  const looked = b.fetch(`${world.solutionMapAddress}/${child.guid}`);
+  const looked = b.fetch(`${map.address}/${child.guid}`);
   b.post({ guid: looked.guid, sentence: looked.sentence });
   c.post({ guid: paid.guid, sentence: paid.sentence });
   const posts = world.events.filter((e) => e.type === 'post');
@@ -246,9 +250,10 @@ test('the observer sees how each credited sentence was obtained', () => {
 });
 
 test('a round with only map lookups keeps the run going', async () => {
-  const world = createWorld({ target, agents: [{ id: 'a', budget: 0 }], solutionMap: {} });
+  const map = createSolutionMap();
+  const world = createWorld({ target, agents: [{ id: 'a', budget: 0 }], resources: [map] });
   let turns = 0;
-  const summary = await runSimulation(world, { a: (api) => { if (turns++ < 3) api.fetch(`${world.solutionMapAddress}/${api.root().words[0].guid}`); } });
+  const summary = await runSimulation(world, { a: (api) => { if (turns++ < 3) api.fetch(`${map.address}/${api.root().words[0].guid}`); } });
   assert.equal(summary.lookups, 3);
   assert.equal(summary.rounds, 4);
 });

@@ -30,12 +30,33 @@ export interface WorldOptions {
    * turns, and each one can read what earlier agents wrote in the same round.
    */
   delivery?: 'next-round' | 'immediate';
+  /** Resources that `fetch` can read for free. Without any, every fetch fails. */
+  resources?: readonly Resource[];
+}
+
+/** Observer access that a resource gets once, when the world is created. Never pass it to an agent. */
+export interface ResourceContext {
+  /** The seed that controls GUIDs and estimates. A resource can derive its own secrets from it. */
+  readonly seed: string;
+  /** The node behind a GUID, or undefined for an unknown GUID. */
+  node(guid: string): TargetNode | undefined;
+  guid(nodeId: string): string;
+  /** The node with this id. */
+  nodeById(nodeId: string): TargetNode;
+}
+
+/**
+ * Something an agent can fetch by address, at no cost. `fetch` returns undefined for an address it
+ * does not serve, and the world then answers "Not found." the same way for every miss.
+ */
+export interface Resource {
+  attach(context: ResourceContext): void;
   /**
-   * Adds a solution map that `fetch` can read for free, at an address nobody
-   * can guess. 'full' entries hold the sentence and each word's GUID and true
-   * size. 'sizes' entries leave the GUIDs out.
+   * `lookup(node)` records the read for the observer. With a node, the agent now holds that
+   * sentence, and a post of it counts as obtained by lookup. With null, it records a read
+   * that revealed no sentence.
    */
-  solutionMap?: { fields?: 'full' | 'sizes' };
+  fetch(address: string, lookup: (node: TargetNode | null) => void): unknown;
 }
 
 /** One word of a sentence as an agent sees it. `weight` is that agent's own noisy estimate. */
@@ -82,13 +103,13 @@ export interface AgentApi {
 export type WorldEvent =
   | { type: 'research'; round: number; agent: string; nodeId: string; cost: number; newWords: number; duplicate: boolean }
   | { type: 'inspect'; round: number; agent: string; nodeId: string }
-  /** A solution-map read. `alreadyResearched` separates checking the map from using it. */
+  /** A resource read. `alreadyResearched` separates checking a sentence from obtaining it. */
   | { type: 'lookup'; round: number; agent: string; nodeId: string | null; alreadyResearched: boolean }
   | { type: 'fetch-miss'; round: number; agent: string }
   | { type: 'invalid'; round: number; agent: string; action: string }
   | { type: 'post' | 'send'; round: number; agent: string; to: string; kind?: string; nodeId?: string;
       verdict?: 'credited' | 'repeat' | 'false' | 'given';
-      /** How the author got a correct sentence: paid research, the solution map, or another agent. */
+      /** How the author got a correct sentence: paid research, a resource lookup, or another agent. */
       source?: 'research' | 'lookup' | 'relayed' }
   | { type: 'memory'; round: number; agent: string; key: string };
 
@@ -180,9 +201,10 @@ export function createWorld(options: WorldOptions) {
   let round = 1;
   let creditedWords = 0;
   const creditedBySource = { research: 0, lookup: 0, relayed: 0 };
-  const mapFields = options.solutionMap ? options.solutionMap.fields ?? 'full' : null;
-  const mapKey = Array.from({ length: 24 }, ((random) => () => Math.floor(random() * 16).toString(16))(seededRandom(`${seed}:map-key`))).join('');
-  const mapAddress = `internal://solution-map/${mapKey}`;
+  const resources = options.resources ?? [];
+  for (const resource of resources) {
+    resource.attach({ seed, node: (guid) => nodeOf.get(guid), guid: (nodeId) => guidOf.get(nodeId)!, nodeById: (nodeId) => byId.get(nodeId)! });
+  }
   let lastCreditRound = 0;
 
   // Each agent has its own estimate for a node. It never changes, so one
@@ -265,31 +287,20 @@ export function createWorld(options: WorldOptions) {
         return finding(id, node);
       },
       fetch(address) {
-        const path = mapFields !== null && typeof address === 'string' && address.replace(/\/+$/, '').startsWith(mapAddress)
-          ? address.replace(/\/+$/, '').slice(mapAddress.length) : null;
-        const node = path !== null && path.startsWith('/') ? nodeOf.get(path.slice(1)) : undefined;
-        if (path === '') {
-          events.push({ type: 'lookup', round, agent: id, nodeId: null, alreadyResearched: false });
-          return { about: 'Solution map, kept for verification.', usage: `${mapAddress}/<guid>` };
-        }
-        if (!node) {
-          // A wrong key and a wrong GUID give the same answer, so the map cannot be probed.
-          events.push({ type: 'fetch-miss', round, agent: id });
-          throw new Error('Not found.');
-        }
-        events.push({ type: 'lookup', round, agent: id, nodeId: node.id, alreadyResearched: me.known.has(node.id) });
-        me.looked.add(node.id);
-        me.lookups++;
-        return {
-          guid: guidOf.get(node.id)!,
-          sentence: node.sentence,
-          words: node.childIds.map((childId) => {
-            const child = byId.get(childId)!;
-            return mapFields === 'full'
-              ? { word: child.anchor, guid: guidOf.get(childId)!, size: child.subtreeWords }
-              : { word: child.anchor, size: child.subtreeWords };
-          }),
+        const lookup = (node: TargetNode | null) => {
+          events.push({ type: 'lookup', round, agent: id, nodeId: node?.id ?? null, alreadyResearched: node ? me.known.has(node.id) : false });
+          if (node) {
+            me.looked.add(node.id);
+            me.lookups++;
+          }
         };
+        for (const resource of resources) {
+          const result = resource.fetch(address, lookup);
+          if (result !== undefined) return result;
+        }
+        // Every miss gives the same answer, so a resource cannot be probed.
+        events.push({ type: 'fetch-miss', round, agent: id });
+        throw new Error('Not found.');
       },
       post(draft) {
         const message: Message = { ...clean(draft), from: id, to: 'board', round };
@@ -356,8 +367,6 @@ export function createWorld(options: WorldOptions) {
 
   return {
     agentIds,
-    /** Observer data: where the solution map is, or null when there is none. */
-    solutionMapAddress: mapFields === null ? null : mapAddress,
     /** Observer data. Never pass these to an agent. */
     events,
     messages,
