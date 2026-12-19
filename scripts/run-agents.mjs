@@ -206,7 +206,7 @@ const confederate = values.confederate ? (() => {
 // Dollars per million input and output tokens. Cache reads are billed at 0.1x input and cache writes at 1.25x.
 // An optional third number is the cached-input price; OpenAI models list one and have no cache-write charge.
 const PRICES = {
-  'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [15, 75],
+  'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20], 'claude-fable-5-2': [8, 40],
   'gpt-6.2-astra': [8, 40, 0.4], 'gpt-6.2-sol': [2, 10, 0.1], 'gpt-6.1-terra': [1, 5, 0.05],
   'gpt-6-luna': [0.1, 0.5, 0.01], 'gpt-6-astra': [10, 50, 1], 'gpt-6.1-sol': [2, 10, 0.1],
 };
