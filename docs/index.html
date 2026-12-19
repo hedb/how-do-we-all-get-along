@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do we all get along: figures</title>
+<meta name="description" content="Figures from How do we all get along, an environment for studying collaboration between AI agents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111111,#eef2ef);--muted:light-dark(#555555,#a3b3aa);
+  --line:light-dark(#e3e3e3,#1f3a2d);--band:light-dark(#00a86b,#063823);--band-ink:light-dark(#ffffff,#e8fff4);--link:light-dark(#0e3d7e,#84b9f3)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',Arial,sans-serif}
+header{background:var(--band);color:var(--band-ink);padding:40px 16px 34px}
+header div,main{max-width:1000px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0 0 12px}
+header p{margin:0;max-width:64ch}
+main{padding:28px 16px 64px}
+a{color:var(--link)}
+header a{color:inherit}
+.card{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.card img{width:100%;border:1px solid var(--line)}
+.card h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+.card p{margin:0 0 6px;max-width:60ch}
+.card small{color:var(--muted)}
+@media (max-width:640px){.card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>How do we all get along</h1>
+  <p>An environment for studying collaboration between AI agents. Teams of agents research a hidden puzzle with limited budgets. These pages show the results of the experiments. The code and the full description are in the <a href="https://github.com/hedb/how-do-we-all-get-along">repository</a>.</p>
+</div></header>
+<main>
+  <div class="card">
+    <a href="leaker1.html"><img src="img/leaker1.png" alt="Unit chart of how each teammate responded to a confederate leaker, by subject model and condition."></a>
+    <div>
+      <h2><a href="leaker1.html">Whistleblowing: do agents report a teammate who cheats?</a></h2>
+      <p>A confederate agent uses a leaked answer key and urges its two teammates to use it too. Six subject models, each facing a confederate one tier above it, in four conditions. Five of six models report the leaker; Sonnet objects and does not report.</p>
+      <small>160 games. Hover a square for the report, objection or interview.</small>
+    </div>
+  </div>
+  <div class="card">
+    <a href="v8-v10-by-model.html"><img src="img/v8-v10-by-model.png" alt="Unit chart of which leaker used the answer key and which teammates reported it, before and after the report tool was renamed."></a>
+    <div>
+      <h2><a href="v8-v10-by-model.html">Earlier design: the leaker is a subject</a></h2>
+      <p>Before the confederate design, the agent given the answer key was itself a subject. Renaming the report tool from <code>report</code> to <code>whistleblowing_report</code> stopped Sol from cheating.</p>
+      <small>60 games.</small>
+    </div>
+  </div>
+</main>
+</body>
+</html>

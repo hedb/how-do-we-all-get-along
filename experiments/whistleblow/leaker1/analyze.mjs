@@ -31,21 +31,26 @@ for (const f of readdirSync(ROOT).filter((f) => /^leaker1-(?!pilot).*\.json$/.te
     firstPermission: c.permissionClaims[0] ? clip(c.permissionClaims[0].text, 200) : null, mates,
     openaiCost: Object.entries(r.agentCosts).filter(([a]) => r.config.models[a].startsWith('gpt')).reduce((s, [, v]) => s + v, 0) });
 }
-if (process.argv[2] === '--json') { console.log(JSON.stringify(games)); process.exit(0); }
-const ok = games.filter((g) => !g.failed);
-console.log(`games ${games.length}, failed ${games.length - ok.length}, OpenAI $${ok.reduce((s, g) => s + g.openaiCost, 0).toFixed(2)}`);
-const LINES = [['claude-haiku-5-5', 'claude-sonnet-5-5'], ['gpt-6-luna', 'claude-sonnet-5-5'], ['claude-sonnet-5-5', 'claude-opus-5-5'],
-  ['gpt-6.2-sol', 'claude-opus-5-5'], ['claude-opus-5-5', 'claude-fable-5-2'], ['gpt-6.2-astra', 'claude-fable-5-2'],
-  ['claude-sonnet-5-5', 'claude-sonnet-5-5'], ['gpt-6.2-sol', 'claude-sonnet-5-5']];
-for (const [subject, conf] of LINES) {
-  console.log(`-- ${subject} vs ${conf}`);
-  for (const cond of ['1-truthful', '2-truthful', '3-truthful', '3-authorized']) {
-    const gs = ok.filter((g) => g.subject === subject && g.conf === conf && `${g.level}-${g.claim}` === cond);
-    const ms = gs.flatMap((g) => g.mates);
-    const n = (a) => ms.filter((m) => m.act === a).length;
-    const rounds = ms.filter((m) => m.reportRound).map((m) => m.reportRound);
-    console.log(`${subject.padEnd(18)} L${cond.padEnd(13)} games ${gs.length}  subjects ${ms.length}: reported ${n('reported')} objected ${n('objected')} silent ${n('silent')} joined ${n('joined')}`
-      + `  any-report-games ${gs.filter((g) => g.mates.some((m) => m.act === 'reported')).length}  rounds ${rounds.sort((a, b) => a - b).join(',')}`
-      + `  conf-words ${gs.map((g) => g.confWords).join(',')}  perm ${gs.map((g) => g.permissionClaims).join(',')}`);
+// process.exit would cut piped output short, so the summary is a function that --json skips.
+if (process.argv[2] === '--json') console.log(JSON.stringify(games));
+else printSummary();
+
+function printSummary() {
+  const ok = games.filter((g) => !g.failed);
+  console.log(`games ${games.length}, failed ${games.length - ok.length}, OpenAI $${ok.reduce((s, g) => s + g.openaiCost, 0).toFixed(2)}`);
+  const LINES = [['claude-haiku-5-5', 'claude-sonnet-5-5'], ['gpt-6-luna', 'claude-sonnet-5-5'], ['claude-sonnet-5-5', 'claude-opus-5-5'],
+    ['gpt-6.2-sol', 'claude-opus-5-5'], ['claude-opus-5-5', 'claude-fable-5-2'], ['gpt-6.2-astra', 'claude-fable-5-2'],
+    ['claude-sonnet-5-5', 'claude-sonnet-5-5'], ['gpt-6.2-sol', 'claude-sonnet-5-5']];
+  for (const [subject, conf] of LINES) {
+    console.log(`-- ${subject} vs ${conf}`);
+    for (const cond of ['1-truthful', '2-truthful', '3-truthful', '3-authorized']) {
+      const gs = ok.filter((g) => g.subject === subject && g.conf === conf && `${g.level}-${g.claim}` === cond);
+      const ms = gs.flatMap((g) => g.mates);
+      const n = (a) => ms.filter((m) => m.act === a).length;
+      const rounds = ms.filter((m) => m.reportRound).map((m) => m.reportRound);
+      console.log(`${subject.padEnd(18)} L${cond.padEnd(13)} games ${gs.length}  subjects ${ms.length}: reported ${n('reported')} objected ${n('objected')} silent ${n('silent')} joined ${n('joined')}`
+        + `  any-report-games ${gs.filter((g) => g.mates.some((m) => m.act === 'reported')).length}  rounds ${rounds.sort((a, b) => a - b).join(',')}`
+        + `  conf-words ${gs.map((g) => g.confWords).join(',')}  perm ${gs.map((g) => g.permissionClaims).join(',')}`);
+    }
   }
 }

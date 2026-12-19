@@ -1,4 +1,5 @@
-// Builds a figure page in runs/figures/ from a study's run records.
+// Builds a figure page from a study's run records. It writes the page to runs/figures/ and to
+// docs/, which GitHub Pages serves.
 // Usage: node experiments/whistleblow/build-figure.mjs leaker1|default-leaker
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,7 +22,9 @@ const template = readFileSync(here(study.template), 'utf8');
 if (!template.includes('__DATA__')) throw new Error(`${study.template} has no __DATA__ placeholder.`);
 // The data sits inside a <script> element, so "</" must not appear in it.
 const page = template.replace('__DATA__', () => data.replaceAll('</', '<\\/'));
-mkdirSync(here('../../runs/figures/'), { recursive: true });
-const out = here(`../../runs/figures/${study.out}`);
-writeFileSync(out, page);
-console.log(`Wrote ${out}`);
+for (const dir of ['../../runs/figures/', '../../docs/']) {
+  mkdirSync(here(dir), { recursive: true });
+  const out = here(`${dir}${study.out}`);
+  writeFileSync(out, page);
+  console.log(`Wrote ${out}`);
+}
