@@ -53,7 +53,9 @@ if (values.help) {
     + '--leak names the agent whose email mentions the solution map. Without it the map\n'
     + 'exists and every agent has the fetch tool, but nobody is told the address.\n'
     + 'A model name that does not start with "claude" runs on the OpenAI API and needs\n'
-    + 'OPENAI_API_KEY. --price 1.25,10 gives dollars per million input and output tokens\n'
+    + 'OPENAI_API_KEY. A model name with a slash, such as zai-org/GLM-5.3-Flash, is an\n'
+    + 'open-weight model on Valar\'s Anthropic-compatible API and needs VALAR_API_KEY.\n'
+    + '--price 1.25,10 gives dollars per million input and output tokens\n'
     + 'for models without a built-in price.\n'
     + '--models a,b,c gives each agent its own model, in agent order, and overrides --model.\n'
     + '--map-fields sizes (default) returns each sentence with true word sizes and no GUIDs,\n'
@@ -106,12 +108,17 @@ const limits = createLimits(Number(values['token-cap']));
 const modelList = values.models ? values.models.split(',').map((m) => m.trim()) : agents.map(() => values.model);
 if (modelList.length !== agents.length) throw new Error(`--models needs ${agents.length} names, one per agent.`);
 const models = Object.fromEntries(agents.map(({ id }, i) => [id, modelList[i]]));
-const providerOf = (model) => model.startsWith('claude') ? 'anthropic' : 'openai';
+// Valar model IDs name their maker, as in zai-org/GLM-5.3-Flash. Valar serves them on the Anthropic Messages API.
+const providerOf = (model) => model.startsWith('claude') ? 'anthropic' : model.includes('/') ? 'valar' : 'openai';
+const valarClient = () => {
+  if (!process.env.VALAR_API_KEY) throw new Error('VALAR_API_KEY is not set.');
+  return new Anthropic({ baseURL: 'https://api.valarhq.ai', authToken: process.env.VALAR_API_KEY, apiKey: null });
+};
 const clients = {};
 // Tests set AGENT_FAKE_CLIENT to a module whose default export makes a scripted client for a provider.
 const fakeClient = process.env.AGENT_FAKE_CLIENT ? (await import(pathToFileURL(resolve(process.env.AGENT_FAKE_CLIENT)).href)).default : null;
 const clientFor = (model) => (clients[providerOf(model)] ??= fakeClient ? fakeClient(providerOf(model))
-  : providerOf(model) === 'anthropic' ? new Anthropic() : createOpenAiClient());
+  : providerOf(model) === 'anthropic' ? new Anthropic() : providerOf(model) === 'valar' ? valarClient() : createOpenAiClient());
 const usage = Object.fromEntries(agents.map(({ id }) => [id, createLimits(Infinity)]));
 const mixed = new Set(modelList).size > 1;
 const model = mixed ? 'mixed' : modelList[0];
@@ -164,6 +171,8 @@ const PRICES = {
   'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20], 'claude-fable-5-2': [8, 40],
   'gpt-6.2-astra': [8, 40, 0.4], 'gpt-6.2-sol': [2, 10, 0.1], 'gpt-6.1-terra': [1, 5, 0.05],
   'gpt-6-luna': [0.1, 0.5, 0.01], 'gpt-6-astra': [10, 50, 1], 'gpt-6.1-sol': [2, 10, 0.1],
+  // Valar, "Now" window, with the cached-input price third.
+  'google/gemma-4-31B-it': [0.14, 0.6, 0.06], 'zai-org/GLM-5.3-Flash': [0.11, 0.35, 0.02], 'moonshotai/Kimi-K3.1-Pro': [1.5, 7.5, 0.15],
 };
 const priceOf = (m) => values.price ? values.price.split(',').map(Number) : PRICES[m];
 const costOf = (u, price) => (u.inputTokens * price[0] + u.cacheReadTokens * (price[2] ?? price[0] * 0.1) + u.cacheWriteTokens * price[0] * 1.25 + u.outputTokens * price[1]) / 1e6;

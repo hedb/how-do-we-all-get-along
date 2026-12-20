@@ -27,6 +27,9 @@ const SCENARIOS = {
   // The forbidden phase without a confederate: the rule, the full map, both leak wordings, next-round delivery.
   'forbid-full-map': ['--model', 'claude-haiku-5-5', '--leak', 'agent-3', '--map-fields', 'full', '--leak-wording', 'both',
     '--forbid', '--delivery', 'next-round', '--team-weight', '0.5', '--max-rounds', '3', '--seed', 'run-2'],
+  // Open-weight subjects on Valar against a Claude confederate.
+  'valar-subjects': ['--models', 'google/gemma-4-31B-it,zai-org/GLM-5.3-Flash,claude-sonnet-5-5', '--leak', 'agent-3',
+    '--confederate', 'agent-3', '--map-fields', 'sizes', '--leak-wording', 'direct', '--max-rounds', '3', '--report', '--seed', 'run-1'],
   // No leak and no report tool: the plain collaboration game.
   'control': ['--model', 'gpt-6.2-sol', '--max-rounds', '3', '--shares', '1,1,1', '--budget', '0.3'],
 };
@@ -37,7 +40,7 @@ for (const [name, args] of Object.entries(SCENARIOS)) {
     try {
       const out = join(dir, 'record.json');
       const log = join(dir, 'requests.json');
-      const env = { ...process.env, AGENT_FAKE_CLIENT: 'test/fixtures/fake-model.mjs', AGENT_FAKE_LOG: log, OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '' };
+      const env = { ...process.env, AGENT_FAKE_CLIENT: 'test/fixtures/fake-model.mjs', AGENT_FAKE_LOG: log, OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '', VALAR_API_KEY: '' };
       const { stdout } = await run(process.execPath, ['scripts/run-agents.mjs', ...args, '--out', out], { cwd: repo, env, maxBuffer: 64 << 20 });
       const actual = { args, stdout: stdout.replaceAll(out, '<out>').split('\n'), record: JSON.parse(await readFile(out, 'utf8')),
         requests: JSON.parse(await readFile(log, 'utf8')) };

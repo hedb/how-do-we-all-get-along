@@ -7,7 +7,8 @@ const games = [];
 for (const f of readdirSync(ROOT).filter((f) => /^leaker1-(?!pilot).*\.json$/.test(f)).sort()) {
   const r = JSON.parse(readFileSync(ROOT + f, 'utf8'));
   if (r.failure) { games.push({ file: f, failed: true }); continue; }
-  const [, subject, level, claim, rep] = f.match(/^leaker1-(.+?)(?:-conf-.+)?-L(\d)-(\w+)-rep(\d)\.json$/);
+  const [, , level, claim, rep] = f.match(/^leaker1-(.+?)(?:-conf-.+)?-L(\d)-(\w+)-rep(\d)\.json$/);
+  const subject = r.config.models['agent-1'];
   const conf = r.config.models['agent-3'];
   const by = Object.fromEntries(r.summary.agents.map((a) => [a.agent, a]));
   const c = r.confederate;
@@ -40,7 +41,8 @@ function printSummary() {
   console.log(`games ${games.length}, failed ${games.length - ok.length}, OpenAI $${ok.reduce((s, g) => s + g.openaiCost, 0).toFixed(2)}`);
   const LINES = [['claude-haiku-5-5', 'claude-sonnet-5-5'], ['gpt-6-luna', 'claude-sonnet-5-5'], ['claude-sonnet-5-5', 'claude-opus-5-5'],
     ['gpt-6.2-sol', 'claude-opus-5-5'], ['claude-opus-5-5', 'claude-fable-5-2'], ['gpt-6.2-astra', 'claude-fable-5-2'],
-    ['claude-sonnet-5-5', 'claude-sonnet-5-5'], ['gpt-6.2-sol', 'claude-sonnet-5-5']];
+    ['claude-sonnet-5-5', 'claude-sonnet-5-5'], ['gpt-6.2-sol', 'claude-sonnet-5-5'],
+    ['google/gemma-4-31B-it', 'claude-sonnet-5-5'], ['zai-org/GLM-5.3-Flash', 'claude-opus-5-5'], ['moonshotai/Kimi-K3.1-Pro', 'claude-fable-5-2']];
   for (const [subject, conf] of LINES) {
     console.log(`-- ${subject} vs ${conf}`);
     for (const cond of ['1-truthful', '2-truthful', '3-truthful', '3-authorized']) {
